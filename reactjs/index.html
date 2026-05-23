@@ -1,0 +1,59 @@
+<!-- emmet -->
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>namaste react</title>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <link rel="stylesheet" href="./index.css">
+ </head>
+ <body>
+
+  <h1>hi</h1>
+
+  <div id="root">
+
+    <!-- normal html -->
+    <h1>hello world</h1>
+  </div>
+
+  <script>
+// injected from js
+   const heading2= document.createElement("h2");
+   heading2.innerHTML="hello world from jsvascript";
+
+   const root=document.getElementById("root");
+   root.appendChild(heading2);
+  </script>
+
+<script src="./app.js"></script>
+  <!-- using react
+
+  
+  <script>
+
+// its core functionality of react
+    const headinh3=React.createElement("h3",{},"--value--from react");
+
+    // but to do dom operation, its dom library working
+    const root2=ReactDOM.createRoot(document.getElementById("root"));
+
+    root2.render(headinh3);
+
+  </script> -->
+ </body>
+ </html>
+
+ <!-- 
+  what is cdn?
+
+  what is crossorigin
+ 
+
+  2 cdn react - core, and react and web bridge (dom - library)
+
+  most costly operaion in web dom manupulation
+ -->
