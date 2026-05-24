@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# parcel cache
+.parcel-cache/
+
+# build output
+dist/
+
+# logs
+*.log
+
+# environment files
+.env

@@ -1,3 +1,5 @@
+import React from "react"; // coming from nodemodule
+import ReactDOM from "react-dom/client" //. eatlier get like  but now use client
 // its core functionality of react
 const headinh3 = React.createElement("h3", { id:"attribute" , xyz:"--demo attribute--"}, "--value--from react");
 
@@ -100,3 +102,8 @@ root2.render(parent_sibling)  // existing code replased in root
 
 // very important poient !
 // we can implement root sny specific place of entire code base ! thats why it is library not framework
+
+
+// ep 2 
+
+// above code is not production ready wh have to bundle it 

@@ -1,0 +1,35 @@
+{
+  "name": "reactjs",
+  "version": "1.0.0",
+  "description": "this is react learning repo",
+  "scripts": {
+    "dev": "npx parcel index.html",
+    "build": "npx parcel build index.html",
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/berasumitdev/learnings.git"
+  },
+  "keywords": [
+    "react",
+    "javascript",
+    "nodejs"
+  ],
+  "author": "Sumit Bera",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/berasumitdev/learnings/issues"
+  },
+  "homepage": "https://github.com/berasumitdev/learnings#readme",
+  "devDependencies": {
+    "parcel": "^2.16.4"
+  },
+  "dependencies": {
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "browserslist": [
+    "last 2 Chrome versions"
+  ]
+}
