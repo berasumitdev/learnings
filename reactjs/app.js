@@ -153,6 +153,26 @@ const HeadingComponent=()=>{
 
 // both are same
 const TitleComponent = () => (<h1>hiii return jsx/ react element [title]</h1>)
+const n=1000
+
+
+// how to put element in side a component?
+// it acts like variable so we use { -- to put the variable--}
+
+const titleElem=<h2>title normal react element</h2>
+
+const anotherElem=<div> elem inside anothere elem {titleElem} </div>
+
+const Acomp=()=>(
+  <>
+  <h2>hello {n+2}</h2>
+  <div>
+    {titleElem}
+    {anotherElem}
+  </div>
+  </>
+)
+
 
 
 // component composition
@@ -162,6 +182,11 @@ root2.render(
 <HeadingComponent/>
 
 <TitleComponent/>
+
+<Acomp/>
+{/* recat functional comp is jsut a normal fn  */}
+{/* we can also call like this */}
+{Acomp()}
 </>
 
 )

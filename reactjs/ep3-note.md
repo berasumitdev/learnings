@@ -134,3 +134,27 @@ both doing same thing
 
 
 what is component composition?? 
+
+last part of ep 3
+
+can we use normal js fn instead of arrow fn ? yes
+
+how to put element in side a component?
+
+amazing superpower of jsx in jsx anywhere {--inside we can write an js code--}
+const Acomp=()=>(
+  <>
+  <h2>hello {n+2}</h2>
+  </>
+)
+
+we can compose anything to naything jsx is powerful
+
+few cool things -->
+ what if attacker send some malacious data via api ... in jsx ..then the malacios code will run js code ? does it run
+
+ -- crossiste scripting attack -- steal localstorage cookies ! lot ofthigs can do 
+
+ -- jsx takes care of this kind of data -sanaitize data- it prevenet cross site scripting attack
+
+ https://medium.com/@sohammehta56/how-jsx-prevents-cross-site-scripting-attacks-23fe2646a8af
