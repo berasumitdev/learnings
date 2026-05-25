@@ -56,15 +56,10 @@ root2.render(parent)
 
 // we can do it by passing to react create element oblect children as array of children
 
-const parent_sibling = React.createElement(
-  "div",
-  { id: "parent" },
-  [
-    React.createElement("h3",{id:"sibling_1"}," h3 sibling 1"),
-    React.createElement("h3",{id:"sibling_2"}," h3 sibling 2")
-
-  ]
-);
+const parent_sibling = React.createElement("div", { id: "parent" }, [
+  React.createElement("h3", { id: "sibling_1", key: "s1" }, " h3 sibling 1"),
+  React.createElement("h3", { id: "sibling_2", key: "s2" }, " h3 sibling 2"),
+]);
 
 console.log(parent_sibling)
 // [
@@ -104,6 +99,69 @@ root2.render(parent_sibling)  // existing code replased in root
 // we can implement root sny specific place of entire code base ! thats why it is library not framework
 
 
-// ep 2 
+//  ep3
 
-// above code is not production ready wh have to bundle it 
+// how we can write jsx and create element!!
+
+const reactELEM = React.createElement(
+  "h1",
+  { id: "h1-elem" },
+  "hiii jsx element heading 1 this is",
+);
+
+// this is parfect valid jsx
+const jsxHeading=<h1 id="h1-elem" className="root">hiii jsx element heading 1 this is</h1>
+
+
+console.log("react ELEM",reactELEM)
+console.log("JSX",jsxHeading)
+
+// jsx is not html -- many people thing it is html in js,
+// it is html like syntax 
+
+// how?
+// {
+//     "id": "h1-elem",
+//     "children": "hiii jsx element heading 1 this is"
+// }
+// {
+//     "id": "h1-elem",
+//     "children": "hiii jsx element heading 1 this is"
+// }
+
+// both will print same object
+
+
+// how we give im muliple line use brackets bable understand
+
+const jsxHeading2 = (
+  <>
+    <h1 id="h1-elem" className="root">
+      hiii jsx element heading 1 this is
+    </h1>
+
+    <h2>hii h2</h2>
+  </>
+);
+
+
+
+//  react functionional compnet which just return some peace of jsx
+const HeadingComponent=()=>{
+  return <h1>hiii return jsx/ react element</h1>
+}
+
+// both are same
+const TitleComponent = () => (<h1>hiii return jsx/ react element [title]</h1>)
+
+
+// component composition
+root2.render(
+<>
+
+<HeadingComponent/>
+
+<TitleComponent/>
+</>
+
+)
