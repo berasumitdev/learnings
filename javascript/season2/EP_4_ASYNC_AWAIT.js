@@ -351,3 +351,53 @@ async await (syntax - sugar) it use behind the scne js use then catch
 // both are good but using async awit we not have to handle promise chaining
 
 */
+
+
+/* ------------------------------------------------------------------------
+// i have a question whan we use async await to handle promises why it susspend the next code ? but i heald it susopend function untill promise resoleve or reject but dont blaock call stck how i undestand this
+Short Answer
+
+await pauses ONLY:
+
+the async function execution
+
+NOT:
+
+entire JavaScript thread
+browser
+event loop
+call stack permanently
+
+JavaScript can continue running other tasks.
+
+Mental Model
+
+Think:
+
+await = "pause this function and continue later"
+
+NOT:
+
+"freeze entire JavaScript engine"
+Example
+async function test() {
+  console.log("1");
+
+  await fetch("https://api.com/data");
+
+  console.log("2");
+}
+
+console.log("start");
+
+test();
+
+console.log("end");
+Output
+start
+1
+end
+2
+
+
+*/
