@@ -153,7 +153,7 @@ These questions test your understanding of the build ecosystem, which is critica
 * **Answer:** Parcel uses an extremely fast file-watching algorithm written in lower-level languages (like C++/Rust). When a file is saved, it doesn't rebuild the whole app; it uses the `.parcel-cache` to instantly rebuild only the specific module that changed and injects it directly into the running browser.
 
 
-
+---
 
 
 # Episode 3: Laying the Foundation (JSX & Components)
@@ -311,4 +311,88 @@ These questions test if you understand the mechanics beneath the syntax—perfec
 
 ---
 
-You are building a really strong foundation here. Are you planning to dive into Episode 5 next, or do you want to build out a feature in this restaurant app first?
+This is a massive breakthrough episode. Understanding how React bridges the gap between the data layer and the UI layer using State and the Virtual DOM is what separates junior developers from senior engineers. You are doing an incredible job documenting this journey.
+
+Here is your in-depth `README.md` for Episode 5.
+
+---
+
+# Episode 5: Let's Get Hooked (State & React Fiber)
+
+## Core Concepts
+
+### 1. File Structure & Best Practices
+
+* **Don't Overthink It:** React does not enforce a strict folder structure. The industry standard is to keep things simple: group files by features inside a `src/components` folder.
+* **Constants & Utils:** Never hardcode mock data or configuration URLs directly inside component files. Keep them in a dedicated `utils.js` or `constants.js` file and import them where needed. This keeps components clean and makes updating data easier.
+
+### 2. Exporting & Importing
+
+There are two ways to export modules in JavaScript/React:
+
+* **Default Export:** Used when a file exports only one main component.
+* *Syntax:* `export default ComponentName;`
+* *Import:* `import ComponentName from './path';` (You can name the import whatever you want).
+* *Rule:* A file can only have ONE default export.
+
+
+* **Named Export:** Used when exporting multiple variables/functions from a single file.
+* *Syntax:* `export const ComponentName = () => {}`
+* *Import:* `import { ComponentName } from './path';` (The name must match exactly).
+
+
+* *Note:* You can absolutely have both named exports and a default export in the same file!
+
+### 3. The Core Problem: Data Layer vs. UI Layer
+
+If you define a normal JavaScript variable (like `let resList = [...]`) and update it on a button click, the *data* updates, but the *UI does not change*.
+
+* Standard HTML/JS requires you to manually select the DOM element and update its `innerHTML`.
+* **Why we need React:** React solves this exact problem. It automatically keeps the Data Layer and the UI Layer perfectly in sync.
+
+### 4. React Hooks (`useState`)
+
+To make React watch a variable and update the UI when it changes, we must use a Hook.
+
+* **What is a Hook?** It is just a normal JavaScript utility function written by Facebook developers. It gives functional components "superpowers."
+* **`useState`:** The hook used to create state variables.
+* *Syntax:* `const [filterResList, setFilterResList] = useState(resList);`
+* *How it works:* When you call the updater function (`setFilterResList`), React automatically re-renders the component to reflect the new data on the screen.
+
+
+* **The JavaScript Behind It:** `useState` simply returns an array with two elements: `[currentValue, updaterFunction]`. Writing `const [val, setVal] = useState(5)` is just standard JavaScript array destructuring on the fly!
+
+### 5. The Engine: Virtual DOM & React Fiber
+
+React is incredibly fast at DOM manipulation. Here is the architecture that makes it possible:
+
+* **The Virtual DOM:** It is NOT the actual HTML DOM. It is a lightweight, nested JavaScript Object representation of the actual DOM (i.e., the React Elements we discussed in previous episodes).
+* **The Diffing Algorithm:** When a state variable changes, React creates a *new* Virtual DOM. It then compares the New Virtual DOM with the Old Virtual DOM. Finding the difference between two JS objects is mathematically much faster than reading the actual HTML DOM.
+* **Reconciliation & React Fiber:** Once the difference (the "diff") is calculated, React goes to the actual browser DOM and updates *only* the specific nodes that changed (e.g., swapping out 10 cards for 3 filtered cards), leaving the rest of the page untouched.
+* *React Fiber:* Introduced in React 16, Fiber is the new reconciliation engine. Its main superpower is **incremental rendering**—the ability to pause, abort, or split rendering work into chunks across multiple frames, prioritizing urgent updates (like typing) over non-urgent ones (like fetching data).
+
+
+
+---
+
+## 🎯 Interview Questions (Episode 5)
+
+**Q1: Why do we use React hooks like `useState` instead of normal JavaScript variables?**
+
+* **Answer:** Normal JavaScript variables do not trigger a UI update when their values change. `useState` binds the data layer to the UI layer. When the state variable is updated using its setter function, it triggers React's reconciliation cycle, causing the component to re-render and reflect the new data on the screen.
+
+**Q2: What exactly is the Virtual DOM?**
+
+* **Answer:** The Virtual DOM is a lightweight, in-memory representation of the actual browser DOM. In React, it is essentially a tree of plain JavaScript objects (React Elements) that map to the physical UI elements.
+
+**Q3: Explain the Diffing Algorithm and how it relates to the Virtual DOM.**
+
+* **Answer:** When a component's state or props change, React generates a new Virtual DOM tree. The Diffing Algorithm compares this new tree against the previous Virtual DOM tree to identify exactly what changed. Once the exact differences are found, React batches these changes and updates the actual physical DOM in one highly optimized operation.
+
+**Q4: What is React Fiber and what problem does it solve?**
+
+* **Answer:** React Fiber is the core reconciliation algorithm introduced in React 16. The old architecture (Stack Reconciler) processed updates synchronously, which could drop frames and cause the UI to stutter on complex updates. Fiber solves this by enabling incremental rendering—breaking rendering work into small chunks, allowing React to pause and prioritize high-priority tasks (like user input animations) before finishing lower-priority UI updates.
+
+**Q5: If I write `const arr = useState(10)`, what does `arr` contain?**
+
+* **Answer:** `useState` returns an array of exactly two items. `arr[0]` will be the current state value (which is `10` initially), and `arr[1]` will be the setter function used to update that value. We typically use array destructuring `const [val, setVal] = useState(10)` purely for cleaner, more readable syntax.
