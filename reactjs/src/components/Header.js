@@ -1,5 +1,5 @@
 import logo from "../../asset/download.jpeg"
-export const Header = () => {
+const Header = () => {
   return (
     <div className="header">
       <div className="logo">
@@ -16,3 +16,6 @@ export const Header = () => {
     </div>
   );
 };
+
+
+export default Header

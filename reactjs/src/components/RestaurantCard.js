@@ -1,4 +1,4 @@
-
+import {image_url} from "../utils/utils"
 
 export const RestaurantCard = (props) => {
 
@@ -22,7 +22,7 @@ export const RestaurantCard = (props) => {
   return (
     <div className="restaurant-card">
       <img
-        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836"
+        src={image_url}
         alt="food"
       />
 
