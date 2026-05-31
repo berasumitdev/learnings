@@ -396,3 +396,81 @@ React is incredibly fast at DOM manipulation. Here is the architecture that make
 **Q5: If I write `const arr = useState(10)`, what does `arr` contain?**
 
 * **Answer:** `useState` returns an array of exactly two items. `arr[0]` will be the current state value (which is `10` initially), and `arr[1]` will be the setter function used to update that value. We typically use array destructuring `const [val, setVal] = useState(10)` purely for cleaner, more readable syntax.
+
+
+---
+
+# Episode 6: Exploring the World (Microservices & `useEffect`)
+
+## Core Concepts
+
+### 1. Architecture: Monolith vs. Microservices
+
+Before writing code, we need to understand how the industry structures large applications.
+
+* **Monolith:** The old way. The UI, API, Database connection, SMS service, and Authentication are all crammed into one massive project. If you want to change a button color, you have to compile and deploy the entire backend and frontend again.
+* **Microservices:** The modern, product-based company standard. Every feature is a separate, independent project (e.g., UI Service, Auth Service, Email Service).
+* *Single Responsibility Principle:* Each service does exactly one thing perfectly.
+* *Separation of Concerns:* The UI doesn't care how the database works; it just expects JSON from an API.
+* *Tech-Agnostic:* The UI can be written in React, the Auth service in Java, and the Data pipeline in Python. They communicate with each other over specific ports via APIs.
+
+
+
+### 2. The Shimmer UI (Modern UX)
+
+* **The Problem:** Waiting for an API to return data leaves the screen blank. Showing a spinning loader is the old standard, but it causes a jarring layout shift when the data finally loads.
+* **The Solution:** A "Shimmer UI". We render fake, empty cards that mimic the exact layout of the actual data. This makes the app feel significantly faster and prevents layout shifts.
+* **The Render Cycle:** Load ➡️ Render (Shimmer) ➡️ API Call ➡️ Re-render (Actual Data).
+
+### 3. The `useEffect` Hook & The Render Cycle
+
+This is arguably the most important hook in React. It takes two arguments: a callback function and an optional dependency array.
+
+* **When does the callback run?** It does **NOT** run immediately. React renders the component first, paints the UI on the screen, and *then* calls the `useEffect` function.
+* **The Dependency Array Cheat Sheet:**
+* `useEffect(() => { ... }, [])`: Empty array. Runs exactly **once** after the initial render. Perfect for fetching initial API data.
+* `useEffect(() => { ... }, [searchText])`: Array with variables. Runs on the initial render, and then runs again *only* when `searchText` changes.
+* `useEffect(() => { ... })`: No array. Runs after *every single render*. (Usually a bad idea, can cause infinite loops).
+
+
+
+### 4. Why typing doesn't trigger the API again
+
+When you type in the search box, `setSearchText(e.target.value)` updates the state. React immediately re-renders the `Body` component.
+
+* Because your `fetchData` is inside `useEffect(..., [])`, React checks the array. Has anything inside `[]` changed? No. So it skips calling the API again.
+* *Note:* Never say React is fast "because of the Virtual DOM." It is fast because the **Reconciliation Algorithm (React Fiber)** efficiently diffs the old and new Virtual DOMs and only updates the specific input box on the screen, not the whole page.
+
+### 5. The "Master List" Architecture (Fixing the Search Bug)
+
+* **The Bug:** If you search for "Pizza", `listOfRestaurants` gets filtered down to 2 cards. If you clear the search box, the other 18 cards are gone forever because you mutated the original data!
+* **The Fix:** You need two state variables.
+* `listOfRestaurants`: The **Source of Truth**. It holds all 20 cards from the API. You *never* modify this after the initial load.
+* `filteredRestaurants`: The **UI State**. This is what you actually `map()` over in the JSX. When searching, you filter the data from `listOfRestaurants` and store the result here.
+
+
+
+---
+
+## 🎯 Interview Questions (Episode 6)
+
+**Q1: Explain the difference between Monolithic and Microservice architecture.**
+
+* **Answer:** A monolithic architecture combines all application logic (UI, API, database access) into a single, tightly coupled codebase, meaning a small change requires deploying the entire system. Microservices break the application into small, independent services based on business capabilities. They communicate via APIs, allowing teams to develop, scale, and deploy services independently using different technology stacks.
+
+**Q2: What is the exact execution order of a functional component containing a `useEffect` hook with an API call?**
+
+* **Answer:** 1. The component function is executed (initial render). 2. The JSX is returned and React paints the UI to the DOM (often showing a loading state or shimmer UI). 3. The callback function inside `useEffect` is executed, triggering the API call. 4. When the API returns, state is updated. 5. The state update triggers a re-render of the component with the new data.
+
+**Q3: If I remove the dependency array completely from `useEffect`, what happens?**
+
+* **Answer:** If there is no dependency array, the `useEffect` callback will run after the initial render, and then it will run again after *every single subsequent re-render* of that component. If that effect also updates a state variable, it will cause an infinite rendering loop.
+
+**Q4: Why do we use a Shimmer UI instead of a traditional spinning loader?**
+
+* **Answer:** A Shimmer UI improves perceived performance by immediately showing the user the structural layout of the content they are waiting for. It also prevents "Cumulative Layout Shift" (CLS), a major UX and SEO issue where the page jumps around drastically when the actual data finally replaces a tiny loading spinner.
+
+**Q5: In a search feature, why do we need two separate state variables (like `allRestaurants` and `filteredRestaurants`)?**
+
+* **Answer:** We need to preserve the original dataset (the source of truth) fetched from the API. If we only use one state variable and filter it, we lose the rest of the data. By keeping the original list intact in `allRestaurants`, we can always filter from that full list and update `filteredRestaurants` (the UI state) whenever the search query changes.
+

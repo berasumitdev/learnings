@@ -1,5 +1,14 @@
+import { useState } from "react";
 import logo from "../../asset/download.jpeg"
 const Header = () => {
+
+  console.log("header render")
+
+const arr=useState("Login")
+
+const[btnName,setBtnName]=arr;
+
+  // let btnNam="Login" 
   return (
     <div className="header">
       <div className="logo">
@@ -11,6 +20,12 @@ const Header = () => {
         <ul>
           <li>About us</li>
           <li>Cart</li>
+          <button onClick={()=>{
+            // btnNam="Logout"
+            // console.log(btnNam)
+
+            btnName==="Login"?setBtnName("Logout"):setBtnName("Login")
+          }}>{btnName}</button>
         </ul>
       </div>
     </div>
