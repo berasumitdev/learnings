@@ -235,3 +235,59 @@ body {
     background-position: 200% 0;
   }
 }
+
+
+
+.error-page {
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  padding: 20px;
+}
+
+.error-cat {
+  width: 320px;
+  height: 320px;
+
+  object-fit: cover;
+
+  border-radius: 20px;
+
+  margin-bottom: 20px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.error-page h1 {
+  font-size: 80px;
+  color: #ff6b35;
+}
+
+.error-page h2 {
+  margin-top: 10px;
+}
+
+.error-page p {
+  margin-top: 10px;
+  color: #666;
+}
+
+.error-page a {
+  margin-top: 20px;
+
+  text-decoration: none;
+
+  background: #ff6b35;
+  color: white;
+
+  padding: 12px 20px;
+  border-radius: 10px;
+
+  font-weight: bold;
+}

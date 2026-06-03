@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import logo from "../../asset/download.jpeg"
 const Header = () => {
 
@@ -8,6 +8,18 @@ const arr=useState("Login")
 
 const[btnName,setBtnName]=arr;
 
+useEffect(function cb(){
+  console.log("useEffect Called without dependency array")
+})
+
+
+useEffect(function cb() {
+  console.log("useEffect Called with empty dependency array");
+},[]);
+
+useEffect(function cb() {
+  console.log("useEffect Called with dependency array --");
+}, [btnName]);
   // let btnNam="Login" 
   return (
     <div className="header">
