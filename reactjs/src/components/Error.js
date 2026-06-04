@@ -4,7 +4,7 @@ export default function Error() {
 
   const error=useRouteError();
 
-  console.log("from hook",error.error.message)
+  console.log("from hook",error)
 
 
   return (

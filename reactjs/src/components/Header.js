@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import logo from "../../asset/download.jpeg"
+import { Link } from "react-router-dom";
 const Header = () => {
 
   console.log("header render")
@@ -30,14 +31,22 @@ useEffect(function cb() {
 
       <div className="nav-items">
         <ul>
-          <li>About us</li>
-          <li>Cart</li>
-          <button onClick={()=>{
-            // btnNam="Logout"
-            // console.log(btnNam)
+          <li>
+            <a href="/about">About us</a>
+          </li>
+          <li>
+            <Link to="/contact">Cart</Link>
+          </li>
+          <button
+            onClick={() => {
+              // btnNam="Logout"
+              // console.log(btnNam)
 
-            btnName==="Login"?setBtnName("Logout"):setBtnName("Login")
-          }}>{btnName}</button>
+              btnName === "Login" ? setBtnName("Logout") : setBtnName("Login");
+            }}
+          >
+            {btnName}
+          </button>
         </ul>
       </div>
     </div>

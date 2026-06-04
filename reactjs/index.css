@@ -291,3 +291,74 @@ body {
 
   font-weight: bold;
 }
+
+
+
+/* Restaurant Menu Page */
+
+.restaurant-menu {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.restaurant-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+.category-title {
+  margin: 25px 0 15px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f1f1f1;
+  color: #444;
+}
+
+/* Menu Card */
+
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 16px;
+  margin-bottom: 15px;
+
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.menu-card h3 {
+  margin: 0;
+  color: #222;
+  font-size: 20px;
+}
+
+.menu-card p {
+  margin: 0;
+  color: #666;
+  line-height: 1.5;
+}
+
+.menu-card h4 {
+  margin: 5px 0 0;
+  color: #ff6b00;
+  font-size: 18px;
+  font-weight: bold;
+}

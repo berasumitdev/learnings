@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import Shimmer from "./Shimmer";
 
 
+import { Link } from "react-router-dom";
 
 // let resList=resObjData.data.data.cards[1].card.card.gridElements.infoWithStyle.restaurants;
 
@@ -157,7 +158,12 @@ if (loading) {
             <h2>No restaurants found</h2>
           ) : (
             filteredRestaurants.map((data) => (
-              <RestaurantCard key={data.info.id} resData={data} />
+              <Link
+                key={data.info.id}
+                to={`/restaurant/${data.info.id}`}
+              >
+                <RestaurantCard resData={data} />
+              </Link>
             ))
           )}
 

@@ -474,3 +474,93 @@ When you type in the search box, `setSearchText(e.target.value)` updates the sta
 
 * **Answer:** We need to preserve the original dataset (the source of truth) fetched from the API. If we only use one state variable and filter it, we lose the rest of the data. By keeping the original list intact in `allRestaurants`, we can always filter from that full list and update `filteredRestaurants` (the UI state) whenever the search query changes.
 
+---
+
+
+# Episode 7: Finding the Path (React Router & SPA Architecture)
+
+## Core Concepts
+
+### 1. Deep Dive: `useEffect` Dependency Array
+
+The dependency array `[]` dictates exactly when the `useEffect` callback function runs.
+
+* **No Array:** `useEffect(() => { ... })`
+* Runs after the *initial render* AND after *every single re-render* of the component. (Default behavior, rarely used).
+
+
+* **Empty Array:** `useEffect(() => { ... }, [])`
+* Runs *only once* after the initial render. Perfect for fetching data when the component first loads.
+
+
+* **Array with Variables:** `useEffect(() => { ... }, [btnName])`
+* Runs after the initial render, and then *only* when the `btnName` variable changes.
+
+
+
+### 2. The Golden Rules of Hooks
+
+React Hooks (like `useState` and `useEffect`) are just utility functions, but they come with strict rules because of how React tracks them under the hood:
+
+1. **Always call Hooks at the top level of your component.** Do not put them at the bottom.
+2. **Never call Hooks inside `if/else` conditions, `for` loops, or nested functions.** React relies on the exact *order* in which hooks are called to associate the state data with the correct variable. If an `if` statement skips a hook, the order breaks, and your app will crash.
+3. **Only call Hooks from React Functional Components** (or custom hooks), not regular JavaScript functions.
+
+### 3. React Router DOM Setup
+
+To create multiple pages, we use the `react-router-dom` library.
+
+* **`createBrowserRouter`:** The recommended way to set up routing. It takes an array of path objects mapping a URL to a specific component.
+* **`RouterProvider`:** The component we pass to `root.render()` that provides the routing configuration to the entire app.
+
+### 4. Layouts and `<Outlet/>`
+
+Instead of copy-pasting the `<Header/>` and `<Footer/>` into every single page, we create a master `<AppLayout/>`.
+
+* We make the `/about` and `/contact` paths **children** of the `/` path.
+* **`<Outlet/>`:** A superpower component from React Router. It acts as a placeholder. When the URL changes to `/about`, React Router automatically swaps the `<Outlet/>` with the `<About/>` component, keeping the Header and Footer perfectly intact.
+
+### 5. Single Page Applications (SPA) & The `<Link>` Tag
+
+* **The Problem with `<a>`:** If you use `<a href="/about">`, the browser destroys the current page, makes a completely new request to the server, and downloads a brand new HTML file. This causes a full page refresh and makes the app slow.
+* **The `<Link>` Component:** React Router provides `<Link to="/about">`. Behind the scenes, it prevents the default browser refresh. It simply updates the URL and tells React to render the new component instantly.
+* This is why it's called a **Single Page Application (SPA)**. There is only one actual HTML file (`index.html`); React just swaps the components in and out to simulate different pages.
+
+### 6. Dynamic Routing & `useParams`
+
+When building a food app, you don't create a hardcoded route for all 10,000 restaurants. You create a **dynamic route**.
+
+* **Route Setup:** `path: "/restaurant/:resId"`
+* **`useParams()` Hook:** If the user goes to `/restaurant/123456`, calling `const { resId } = useParams()` inside the component will capture `123456`. You then use that ID in your `useEffect` to fetch that specific restaurant's menu from the API.
+
+### 7. Optional Chaining (`?.`)
+
+When fetching data, the initial state is often `null` or empty. If React tries to render `resMenu.cards[0]` before the data arrives, the app will throw a fatal error: *Cannot read properties of null*.
+
+* **The Fix:** Use `?.` (Optional Chaining). `resMenu?.cards?.[0]`. This tells JavaScript, "If `resMenu` or `cards` is null/undefined, stop trying to read further and just return `undefined` instead of crashing."
+
+---
+
+## 🎯 Interview Questions (Episode 7)
+
+**Q1: What is the exact difference between Client-Side Routing and Server-Side Routing?**
+
+* **Answer:** In Server-Side Routing, every time the user clicks a link, the browser sends a request to the server, which generates and sends back a completely new HTML page (causing a full page reload). In Client-Side Routing (used in SPAs like React), the initial HTML is loaded once. When a user clicks a link, JavaScript intercepts the click, prevents the network request, and dynamically swaps out the UI components on the screen. This makes navigation nearly instantaneous.
+
+**Q2: Why must React Hooks never be placed inside `if` statements or loops?**
+
+* **Answer:** React does not assign unique IDs to hooks. Instead, it relies on the strict, exact order in which hooks are called on every render to map the state values to the correct `useState` variables. If a hook is placed inside a conditional statement that evaluates to `false`, that hook is skipped. The order is broken, and React will assign the wrong state data to the subsequent hooks, causing catastrophic UI bugs.
+
+**Q3: How does the `<Outlet/>` component work in `react-router-dom`?**
+
+* **Answer:** `<Outlet/>` serves as a dynamic placeholder within a parent route layout. When a child route is matched in the URL, React Router renders the corresponding child component exactly where the `<Outlet/>` is placed in the parent component's JSX.
+
+**Q4: Why do we use `<Link>` instead of standard HTML `<a>` anchor tags in a React application?**
+
+* **Answer:** Using an `<a>` tag triggers the browser's default behavior, which is to make a new HTTP request to the server and trigger a full page reload. This wipes out all current React state. The `<Link>` component intercepts the click event, updates the browser's URL using the HTML5 History API, and triggers a React re-render of the appropriate components without refreshing the page.
+
+**Q5: Describe a scenario where `useParams` is essential.**
+
+* **Answer:** It is essential for rendering dynamic detail pages. For example, in an e-commerce or food delivery app, instead of creating a route for every item, we create a dynamic route like `/item/:itemId`. We use the `useParams` hook to extract that `itemId` directly from the URL, and then use that ID to trigger an API fetch for that specific item's data.
+
+---

@@ -1,71 +1,101 @@
 import React from "react";
-import ReactDOM from "react-dom/client"
+import ReactDOM from "react-dom/client";
 
-import  Header  from "./src/components/Header";
+import Header from "./src/components/Header";
 import { Body } from "./src/components/Body";
 import { Footer } from "./src/components/Footer";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
 import About from "./src/components/About";
 import Contact from "./src/components/Contact";
 import Error from "./src/components/Error";
+import RestaurantMenu from "./src/components/RestaurantMenu";
 
-
-console.log(<Footer/>)
-const AppLayout=()=>{
+console.log(<Footer />);
+const AppLayout = () => {
   return (
-   <div className="app">
-    <Header/>
-    <Body/>
-    <Footer/>
-   </div>
-  )
-}
+    <div className="app">
+      <Header />
+      {/* write some condition to render child route */}
 
+      {/* path = / render body */}
+      {/* path = /about render about */}
+      {/* path = /contact render contact */}
 
-// routing configuration 
+      {/* we wanto push children over here accordint to route */}
 
+      {/* how? */}
 
-// tell what should happpen on this path 
+      {/* react router dom give outlet */}
+
+      {/* when path chages out let filled with defin component  */}
+
+      <Outlet />
+
+      
+      {/* <Body /> */}
+      <Footer />
+    </div>
+  );
+};
+
+// routing configuration
+
+// tell what should happpen on this path
 
 // recat itself tell to use createBrowserRouter
-const appRouterConfig=createBrowserRouter([
-
+const appRouterConfig = createBrowserRouter([
   // take list of path object
 
   {
-    path:"/",
-    element:<AppLayout/>,
-    errorElement:<Error/>
+    path: "/",
+    element: <AppLayout />,
+    children: [
+      {
+        path: "/",
+        element: <Body />,
+      },
+      {
+        path: "/about",
+        element: <About />,
+      },
+
+      {
+        path: "/contact",
+        element: <Contact />,
+      },
+
+      // dynamic restaurant specific menu
+
+      {
+        path: "/restaurant/:resId",
+        element: <RestaurantMenu />,
+      },
+    ],
+    errorElement: <Error />,
   },
 
   // if path is /about load about component
 
-  {
-    path:"/about",
-    element:<About/>
-  }
+  // {
+  //   path:"/about",
+  //   element:<About/>
+  // }
 
-  ,
+  // ,
 
-  {
-    path:"/contact",
-    element:<Contact/>
-  }
+  // {
+  //   path:"/contact",
+  //   element:<Contact/>
+  // }
+]);
 
-
-])
-
-
-
-const target_root_elem=document.getElementById("root");
+const target_root_elem = document.getElementById("root");
 // create root
-const react_dom_root=ReactDOM.createRoot(target_root_elem);
+const react_dom_root = ReactDOM.createRoot(target_root_elem);
 
 // react_dom_root.render(<AppLayout/>)
-
 
 // now we have to provide configuration to dom
 // imponenet componenet requre from recat-router-dom
 
-
-react_dom_root.render(<RouterProvider router={appRouterConfig}/>)
+react_dom_root.render(<RouterProvider router={appRouterConfig} />);
