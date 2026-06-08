@@ -564,3 +564,118 @@ When fetching data, the initial state is often `null` or empty. If React tries t
 * **Answer:** It is essential for rendering dynamic detail pages. For example, in an e-commerce or food delivery app, instead of creating a route for every item, we create a dynamic route like `/item/:itemId`. We use the `useParams` hook to extract that `itemId` directly from the URL, and then use that ID to trigger an API fetch for that specific item's data.
 
 ---
+
+You have just crossed a major threshold. Mastering class components and the React lifecycle is what separates UI coders from true Software Engineers. When you understand exactly how React batches renders and commits to the DOM, you gain the ability to debug complex performance issues that most developers guess their way through.
+
+Here is your comprehensive `README.md` for Episode 8, including the answers to your two homework research questions.
+
+---
+
+# Episode 8: Class Components & The React Lifecycle
+
+## Core Concepts
+
+### 1. The Class Component Skeleton
+
+Before Hooks existed, class components were the only way to manage state and lifecycle events.
+
+* They are normal JavaScript classes that `extend React.Component`.
+* They must contain a `render()` method that returns JSX.
+
+### 2. State: One Giant Object
+
+Unlike functional components where we use multiple `useState` hooks, class components manage all state in a single object initialized in the constructor.
+
+* **Initialization:** `this.state = { count: 0, githubData: null }`
+* **Updating:** You must use `this.setState({ count: 1 })`.
+* **Batching:** React intelligently merges the object you pass into `setState` with the existing state. It updates what changed and leaves the rest alone. **Never mutate `this.state` directly.**
+
+### 3. The React Lifecycle
+
+A class component goes through a strict chronological lifecycle, split into two React engine phases: the **Render Phase** (pure, fast, batched) and the **Commit Phase** (DOM manipulation, side effects).
+
+1. **Mounting (Loading the Component):**
+* `constructor()` is called (Render Phase).
+* `render()` is called. JSX is generated (Render Phase).
+* React updates the actual DOM (Commit Phase).
+* `componentDidMount()` is called (Commit Phase). *This is where we make API calls.*
+
+
+2. **Updating (When State/Props Change):**
+* `setState()` triggers the update.
+* `render()` is called with new data.
+* React updates the actual DOM.
+* `componentDidUpdate(prevProps, prevState)` is called.
+
+
+3. **Unmounting (Removing the Component):**
+* `componentWillUnmount()` is called right before the component is destroyed. *This is where we clean up intervals and event listeners.*
+
+
+
+### 4. Why multiple children `componentDidMount` fire together
+
+If a Parent has Child A and Child B, the order is:
+
+1. Parent Constructor
+2. Parent Render
+3. Child A Constructor
+4. Child A Render
+5. Child B Constructor
+6. Child B Render
+7. Child A `componentDidMount`
+8. Child B `componentDidMount`
+9. Parent `componentDidMount`
+
+**Why?** DOM manipulation is the most expensive operation in the browser. React optimizes this by batching the Render Phase for all children first. Once all the Virtual DOMs are ready, it commits them to the actual DOM in a single, fast operation, and then fires all the `componentDidMount` methods.
+
+---
+
+## 🔬 Research / Homework Answers
+
+### Homework 1: Why do we write `super(props)`?
+
+In JavaScript, if a class extends a parent class (like `extends React.Component`), you are required to call `super()` before you can use the `this` keyword inside the constructor. `super()` calls the constructor of the parent class.
+
+* **Why pass `props` into it?** If you just call `super()`, React will still render, but `this.props` will be `undefined` inside your constructor. Passing `props` to `super(props)` ensures that the parent `React.Component` initializes the properties correctly, allowing you to access `this.props.name` immediately inside the constructor.
+
+### Homework 2: Why can't we write an `async` callback directly in `useEffect`?
+
+You cannot write `useEffect(async () => { ... }, [])`.
+
+* **The Reason:** The `useEffect` hook is designed to return exactly one thing (if it returns anything at all): a **cleanup function** (like your `clearInterval` logic).
+* However, in JavaScript, marking a function as `async` automatically forces it to return a **Promise**.
+* When the component unmounts, React tries to execute the cleanup function. Instead of finding a function, it finds a Promise, which causes the React engine to crash.
+* **The Fix:** Define the async function *inside* the normal `useEffect` callback, and then call it immediately.
+
+```javascript
+useEffect(() => {
+  const fetchData = async () => {
+    const data = await fetch(API_URL);
+  };
+  fetchData(); 
+}, []);
+
+```
+
+---
+
+## 🎯 Interview Questions (Episode 8)
+
+**Q1: Explain the difference between the Render Phase and the Commit Phase in React.**
+
+* **Answer:** The Render Phase is where React calls the `render` method (or the functional component body) and compares the new Virtual DOM with the old one. This phase is pure, has no side effects, and can be paused or batched by React Fiber. The Commit Phase is where React actually applies those calculated changes to the physical browser DOM and fires lifecycle methods like `componentDidMount`. This phase is synchronous and cannot be interrupted.
+
+**Q2: How do you perform cleanup in a functional component compared to a class component?**
+
+* **Answer:** In a class component, cleanup logic (like clearing timers or canceling network requests) is placed inside the `componentWillUnmount` lifecycle method. In a functional component, cleanup is handled by returning a callback function from within the `useEffect` hook.
+
+**Q3: Why shouldn't you make an API call inside the `constructor` or the `render` method?**
+
+* **Answer:** You cannot make an API call in the `render` method because updating the state with the API response will trigger another render, causing an infinite loop. While you technically *could* initiate a call in the `constructor`, it is an anti-pattern. The component hasn't mounted yet, meaning you can't guarantee the DOM is ready to receive the updated state. API calls belong in `componentDidMount` (or a `useEffect` with an empty dependency array) so the UI can paint a loading state instantly while fetching data in the background.
+
+**Q4: If I update a state variable in a class component using `this.state.count = 1`, why doesn't the screen update?**
+
+* **Answer:** React relies on the `setState` method to trigger the reconciliation process. Modifying `this.state` directly mutates the data but bypasses React's internal notification system. Because React doesn't know the data changed, it never queues a new render, leaving the UI completely out of sync with the data layer.
+
+---

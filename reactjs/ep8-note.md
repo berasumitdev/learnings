@@ -279,3 +279,128 @@ dont say comonentDidMount is equal to useEffect -- it completely different
 
 
 many develop donk know useEffect 
+
+do you know 
+In a functional component:
+
+useEffect(() => {
+  console.log("Effect running");
+}, [count, count2]);
+
+This means:
+
+Run after initial render
+AND
+Run whenever count changes
+AND
+Run whenever count2 changes
+in classs based how it was done ?
+
+Class Component Equivalent
+
+To get the same behavior, you must use:
+
+componentDidUpdate(prevProps, prevState) {
+  if (
+    this.state.count !== prevState.count ||
+    this.state.count2 !== prevState.count2
+  ) {
+    console.log("Effect running");
+  }
+}
+
+
+# SENIOR DEVELOPER SHOULD KNOW THIS
+
+whay this is as arry independency array [var1,var2]..
+
+multiple dependeny 
+
+lets dive even more 
+
+wey we use unmmount? some people will say clean up ? 
+
+
+now tell you amamzing thing that blow up your mind  
+
+when the component removes from dom tree / unmount then it call
+
+lot of things need to clear when leaving page (as it is single page applictaion)
+
+though i unmoout component still the settimeout call --performnace issue
+
+
+
+
+  async componentDidMount(){
+    console.log("--parent componentDidMount Called--")
+ this.timer=setInterval(function cb() {
+   console.log("--hi sumit--");
+ }, 3000);
+  }
+
+componentWillUnmount(){
+   console.log("parent component will unmount call just befor component remove from ui");
+}
+
+
+why do we need to umpout thing? this is the saclable things - take care of every signe line of code - this makes diff sn jsn dev, 
+
+how do we clear the interval?
+
+
+use clearInterval in componenetWillUnmount() how i refrence it 
+
+   clearInterval(this.timer) refrence using this keyword
+
+
+  now we understand it very important to clear things in class based component 
+
+  how to do samething in function based componenet useEffect
+
+
+  i see after unmmout still interval call useEffect(function cb(){
+console.log("!!!!!!!!!!!!api call after component mount!!!!!!!!!!!!")
+
+
+setInterval(()=>{
+console.log("--set interval call in fn componenet--")
+},1000)
+
+},[])
+
+here we not clean up thigs 
+
+how to stop?? how to clean on unmmout fn component
+
+
+useEffect(function cb(){
+console.log("-----------fn component useEffect called------------ ")
+
+
+const timer=setInterval(()=>{
+console.log("--set interval call in fn component--")
+},1000)
+
+
+
+// on component ummount phase  this fn will call
+
+// return fn 
+return ()=>{
+console.log("--------useEffect return fn call--------")
+
+clearInterval(timer)
+}
+
+},[])
+
+
+console.log("---------fn render--------------")
+
+
+now everything makes scnce
+
+
+
+ 2 thigs need to reserch what is super(props) whey we cant wite in useEffect async cllabck function ???

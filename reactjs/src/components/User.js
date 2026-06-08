@@ -16,9 +16,28 @@ const [count2]=useState(6);
 
 
 useEffect(function cb(){
-console.log("!!!!!!!!!!!!api call after component mount!!!!!!!!!!!!")
+console.log("-----------fn component useEffect called------------ ")
+
+
+const timer=setInterval(()=>{
+console.log("--set interval call in fn component--")
+},1000)
+
+
+
+// on component ummount this fn will call
+
+// return fn 
+return ()=>{
+console.log("--------useEffect return fn call--------")
+
+clearInterval(timer)
+}
+
 },[])
 
+
+console.log("---------fn render--------------")
 
   return (
     <div className="user-card">
@@ -29,9 +48,11 @@ console.log("!!!!!!!!!!!!api call after component mount!!!!!!!!!!!!")
 
       <button
         onClick={function cb() {
-          count++;
+          // count++; // never mutate state varible 
 
-          setCount(count);
+          // setCount(count);
+
+          setCount(count + 1);
         }}
       >
         click

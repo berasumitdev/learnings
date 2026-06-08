@@ -8,30 +8,45 @@ const About = () => {
 
   const [show,setShow]=useState(false);
 
+  const [show2, setShow2] = useState(false);
+
+
 
   return (
     <div className="about-component">
       <h2>----------about page----------</h2>
 
       {/* functional component */}
-      <User
+      {/* <User
         name="Sumit Bera"
         location="Kolkata"
         contact="berasumit611@gmail.com"
-      />
+      /> */}
 
+      <button onClick={() => setShow2(!show2)}>
+        Mount/unMount fn component
+      </button>
+
+      {show2 && (
+        <User
+          name="Sumit Bera"
+          location="Kolkata"
+          contact="berasumit611@gmail.com"
+        />
+      )}
       {/* class based component */}
 
-      <UserClassCardComponent
+      {/* <UserClassCardComponent
         name={"Sumit Bera"}
         location="Kolkata"
         contact="berasumit611@gmail.com"
-      />
+      /> */}
 
+      <button onClick={() => setShow(!show)}>
+        Mount/unMount class component
+      </button>
 
-      <button onClick={()=>show===true?setShow(false):setShow(true)}>Mount/unMount component</button>
-
-      {show && <UserClassCardComponent/>}
+      {show && <UserClassCardComponent />}
     </div>
   );
 };

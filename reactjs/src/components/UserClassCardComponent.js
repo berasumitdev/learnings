@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useEffect } from "react"
 import ChildClassComponent from "./ChildClassComponent";
 
 // React.Component is a class given by react library from which it inherit some property 
@@ -43,7 +43,14 @@ githubData:null,
   }
 
   async componentDidMount(){
+
+
     console.log("--parent componentDidMount Called--")
+
+    // 1. Set the timer immediately (Sync)
+  this.timer = setInterval(function cb() {
+    console.log("--hi sumit--");
+  }, 3000);
 
 
     // API CALL HERE
@@ -61,6 +68,9 @@ githubData:null,
     this.setState({
       githubData:json
     })
+
+
+
   }
 
 componentDidUpdate(){
@@ -70,6 +80,9 @@ componentDidUpdate(){
 
 componentWillUnmount(){
    console.log("parent component will unmount call just befor component remove from ui");
+
+
+   clearInterval(this.timer)
 }
 
   // render method return some jsx
