@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
 
 import Header from "./src/components/Header";
@@ -9,6 +9,10 @@ import About from "./src/components/About";
 import Contact from "./src/components/Contact";
 import Error from "./src/components/Error";
 import RestaurantMenu from "./src/components/RestaurantMenu";
+// import Grocery from "./src/components/Grocery";
+
+// lazy loading
+const Grocery=lazy(()=>import("./src/components/Grocery"))
 
 console.log(<Footer />);
 const AppLayout = () => {
@@ -31,7 +35,6 @@ const AppLayout = () => {
 
       <Outlet />
 
-      
       {/* <Body /> */}
       <Footer />
     </div>
@@ -69,6 +72,15 @@ const appRouterConfig = createBrowserRouter([
       {
         path: "/restaurant/:resId",
         element: <RestaurantMenu />,
+      },
+
+      {
+        path: "/grocery",
+        element: (
+          <Suspense fallback={<h1>loading..................</h1>}>
+            <Grocery />
+          </Suspense>
+        ),
       },
     ],
     errorElement: <Error />,

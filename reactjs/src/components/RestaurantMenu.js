@@ -1,38 +1,34 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import RestaurantMenuCard from "./RestaurantMenuCard";
+import useRestaurantMenu from "../utils/useRestaurantMenu";
 
-export default function RestaurantMenu(){
- 
-  const res=useParams();
+export default function RestaurantMenu() {
+  const res = useParams();
 
-  console.log("paras res:",res)
+  console.log("paras res:", res);
 
+  // const [resMenu, setResMenu] = useState(null);
 
-  const [resMenu,setResMenu]=useState(null);
+  // useEffect(function cb() {
+  //   fetchResMenu();
+  // }, []);
 
+  // async function fetchResMenu() {
+  //   const data = await fetch(
+  //     `https://namastedev.com/api/v1/listRestaurantMenu/${res.resId}`,
+  //   );
 
+  //   // readble stream
 
-  useEffect(function cb(){
-fetchResMenu();
-  },[])
+  //   const json = await data.json();
 
-  async function fetchResMenu(){
-
-
-    const data = await fetch(
-      `https://namastedev.com/api/v1/listRestaurantMenu/${res.resId}`,
-    );
-
-// readble stream
-
-const json=await data.json();
-
-setResMenu(json.data);
+  //   setResMenu(json.data);
+  // }
 
 
-  }
-
+  // USING CUSTOM HOOM
+  const resMenu=useRestaurantMenu();
 
   if (!resMenu) return <h1>Loading...</h1>;
 
@@ -43,15 +39,11 @@ setResMenu(json.data);
         "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory",
     );
 
-
-//   {
-//     "resId": "123456"
-// }
-
-
+  //   {
+  //     "resId": "123456"
+  // }
 
   // return <h1>Restaurant Id:{res.resId}</h1>;
-
 
   return (
     <div className="restaurant-menu">

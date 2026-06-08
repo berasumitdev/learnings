@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import logo from "../../asset/download.jpeg"
 import { Link } from "react-router-dom";
+import NetworkStatusPill from "./NetworkStatusPill";
 const Header = () => {
 
   console.log("header render")
@@ -32,10 +33,17 @@ useEffect(function cb() {
       <div className="nav-items">
         <ul>
           <li>
+            <NetworkStatusPill />
+          </li>
+          <li>
             <a href="/about">About us</a>
           </li>
           <li>
             <Link to="/contact">Cart</Link>
+          </li>
+
+          <li>
+            <Link to="/grocery">GROCERY</Link>
           </li>
           <button
             onClick={() => {

@@ -674,3 +674,135 @@ useEffect(() => {
 * **Answer:** React relies on the `setState` method to trigger the reconciliation process. Modifying `this.state` directly mutates the data but bypasses React's internal notification system. Because React doesn't know the data changed, it never queues a new render, leaving the UI completely out of sync with the data layer.
 
 ---
+
+
+
+# Episode 9: Optimizing Our App (Custom Hooks & Lazy Loading)
+
+## Core Concepts
+
+### 1. The Single Responsibility Principle (SRP)
+
+In software engineering, SRP states that a function or component should have only one reason to change.
+
+* **The Problem:** If a `RestaurantMenu` component is responsible for fetching data from the API, parsing the JSON, managing the state, *and* rendering the UI, it is doing too much. It becomes hard to test, read, and maintain.
+* **The Solution:** Abstraction. We extract the data-fetching logic out of the component and put it into a Custom Hook. The component should only care about *displaying* the data, not *fetching* it.
+
+### 2. Custom Hooks
+
+Custom hooks are not a magical React feature; they are just normal JavaScript utility functions.
+
+* **Naming Convention:** Always start the file and function name with `use` (e.g., `useRestaurantMenu`, `useOnlineStatus`). This tells React to treat it as a hook, allowing you to use other core hooks (`useState`, `useEffect`) inside it.
+* **The Mental Model for writing a hook:**
+1. *What is the input?* (e.g., `resId`)
+2. *What is the logic?* (e.g., fetch data from API, update state)
+3. *What is the output?* (e.g., return `resMenu` data)
+
+
+
+### 3. App Bundling and Its Limits
+
+By default, bundlers like Parcel or Webpack take all your components, utilities, and libraries, and smash them into one massive JavaScript file (e.g., `index.js`).
+
+* **The Issue:** In a large-scale app (like MakeMyTrip or Swiggy), if a user opens the "Food Delivery" section, the browser is forced to download the code for the "Grocery" section and "Flight Booking" section as well. This makes the initial load time extremely slow and hurts performance.
+
+### 4. Code Splitting (Lazy Loading)
+
+To fix the bundling issue, we use **Code Splitting** (also known as *Chunking*, *Dynamic Bundling*, *On-Demand Loading*, or *Lazy Loading*).
+
+* Instead of one giant file, we split the app into smaller, logical chunks.
+* If the user navigates to the `/grocery` route, the browser fetches the specific JavaScript chunk for the Grocery feature *only at that exact moment*.
+
+### 5. `lazy()` and `<Suspense>`
+
+React provides specific APIs to handle dynamic imports.
+
+* **`lazy()`:** A function that lets you render a dynamic import as a regular component.
+* *Syntax:* `const Grocery = lazy(() => import("./src/components/Grocery"));`
+
+
+* **`<Suspense>`:** When React tries to render a lazy-loaded component, there is a delay (a few milliseconds to seconds) while the browser downloads that code chunk. If React tries to render something that isn't fully downloaded yet, it crashes. `<Suspense>` catches this delay and allows you to show a `fallback` UI (like a loading spinner or Shimmer UI) until the chunk is ready.
+
+---
+
+## 🎯 Interview Questions (Episode 9)
+
+**Q1: Why do we create Custom Hooks in React?**
+
+* **Answer:** We create custom hooks to extract component logic into reusable functions. This adheres to the Single Responsibility Principle, making components cleaner, easier to read, and strictly focused on rendering the UI. It also allows us to share stateful logic (like online status or data fetching) across multiple different components without duplicating code.
+
+**Q2: What is Code Splitting and why is it crucial for large-scale applications?**
+
+* **Answer:** Code Splitting is the practice of dividing a large JavaScript bundle into smaller, logical chunks that are loaded on demand. In large applications, sending one massive JS file blocks the main thread and causes slow initial load times. Code splitting ensures the user only downloads the code necessary for the current page they are viewing, vastly improving performance and Core Web Vitals.
+
+**Q3: Explain how `React.lazy()` works.**
+
+* **Answer:** `React.lazy()` takes a function that must call a dynamic `import()`. This must return a Promise which resolves to a module with a `default` export containing a React component. It allows that component to be loaded dynamically as a separate chunk only when it is first rendered in the application.
+
+**Q4: What happens if you use `React.lazy()` without wrapping it in a `<Suspense>` component?**
+
+* **Answer:** The application will throw an error and crash. Because `lazy()` loads the component asynchronously, there is a delay between when React requests the component and when the code is actually available. React suspends the rendering process during this gap. Without a `<Suspense>` boundary to catch that suspension and provide a `fallback` UI, React doesn't know what to draw on the screen and fails.
+
+**Q5: Let's say you have an e-commerce app with an Admin Dashboard and a Customer Storefront. How would you apply lazy loading?**
+
+* **Answer:** I would apply route-level code splitting using `lazy()`. The Admin Dashboard and the Customer Storefront serve entirely different users. A customer buying a product should never have to download the heavy charting libraries and data tables required for the Admin Dashboard. I would `lazy()` load the Admin routes so they are bundled into completely separate chunks.
+
+That is a brilliant idea. Having quick-reference code blocks makes revising right before an interview 10x faster.
+
+Here is the **Quick Code Reference** section for Episode 9. You can copy and paste this directly at the bottom of your Episode 9 notes.
+
+
+### 📝 Quick Code Reference (Episode 9)
+
+**1. Custom Hook: Data Fetching (`useRestaurantMenu`)**
+
+* **What it is:** A utility function to abstract data fetching.
+* **Input:** `resId` (the dynamic parameter).
+* **Output:** `resMenu` (the fetched data).
+
+```javascript
+// Creates local state, fetches data on mount, and returns the data.
+const useRestaurantMenu = (resId) => {
+  const [resMenu, setResMenu] = useState(null);
+  useEffect(() => { /* fetch logic using resId */ setResMenu(data); }, []);
+  return resMenu; 
+};
+
+```
+
+**2. Custom Hook: Utility (`useOnlineStatus`)**
+
+* **What it is:** A hook to check if the user's internet is working.
+* **Input:** None.
+* **Output:** `onlineStatus` (boolean: true/false).
+
+```javascript
+const useOnlineStatus = () => {
+  const [onlineStatus, setOnlineStatus] = useState(true);
+  // Attach event listeners to the browser's window object once on mount
+  useEffect(() => {
+    window.addEventListener("offline", () => setOnlineStatus(false));
+    window.addEventListener("online", () => setOnlineStatus(true));
+  }, []);
+  return onlineStatus;
+};
+
+```
+
+**3. Code Splitting (`lazy` & `<Suspense>`)**
+
+* **What it is:** Loading a component only when the user navigates to it, saving bundle size.
+* **Input:** `lazy` takes a callback function `() =>` that returns a dynamic `import()`. `<Suspense>` takes a `fallback` prop (JSX).
+
+```javascript
+// 1. Define the lazy component (DO THIS OUTSIDE YOUR MAIN COMPONENT)
+const Grocery = lazy(() => import("./src/components/Grocery"));
+
+// 2. Use it inside your router/component wrapped in Suspense
+<Suspense fallback={<h1>Loading Grocery...</h1>}>
+  <Grocery />
+</Suspense>
+
+```
+
+---
