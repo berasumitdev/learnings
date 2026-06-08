@@ -565,11 +565,6 @@ When fetching data, the initial state is often `null` or empty. If React tries t
 
 ---
 
-You have just crossed a major threshold. Mastering class components and the React lifecycle is what separates UI coders from true Software Engineers. When you understand exactly how React batches renders and commits to the DOM, you gain the ability to debug complex performance issues that most developers guess their way through.
-
-Here is your comprehensive `README.md` for Episode 8, including the answers to your two homework research questions.
-
----
 
 # Episode 8: Class Components & The React Lifecycle
 
