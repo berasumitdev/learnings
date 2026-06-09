@@ -18,6 +18,7 @@ console.log(<Footer />);
 const AppLayout = () => {
   return (
     <div className="app">
+      <h1 className=" text-red-500 underline ">Tailwind CSS use PostCss</h1>
       <Header />
       {/* write some condition to render child route */}
 
