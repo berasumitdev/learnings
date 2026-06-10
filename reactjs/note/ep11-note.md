@@ -552,4 +552,9 @@ evn the file import as lazy import still we cna gethet upadte velu to anyehwre
 
 
 
+we can use small mid size app no need to use other data manage ment libery
 
+it svery power ful 
+
+
+differnce between redux and context ??

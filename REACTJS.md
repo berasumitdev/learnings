@@ -806,3 +806,145 @@ const Grocery = lazy(() => import("./src/components/Grocery"));
 ```
 
 ---
+
+
+
+# Episode 11: Data is the New Oil (HOCs, State Lifting, & Context API)
+
+## Core Concepts
+
+### 1. Higher-Order Components (HOC)
+
+A Higher-Order Component is a pattern borrowed from functional programming.
+
+* **What is it?** It is simply a JavaScript function that takes a component as an argument, enhances it with some new UI or logic, and returns a *new* component.
+* **Pure Function:** A good HOC is a "pure function." It does *not* modify the original component's code. It simply wraps it, adds something (like a "Promoted" or "Pure Veg" label), and passes the props down.
+
+### 2. Controlled vs. Uncontrolled Components
+
+This is a massive concept for managing the Data Layer.
+
+* **Uncontrolled Component:** A component that manages its own state internally. If a `RestaurantCategory` accordion has its own `const [showItem, setShowItem] = useState(false)`, it is uncontrolled because its parent has no idea if it is open or closed, and cannot force it to close.
+* **Controlled Component:** A component that relies entirely on its parent for its state. By removing `useState` from the accordion and passing `showItem` as a boolean prop from `RestaurantMenu`, the parent component is now fully *controlling* the child.
+
+### 3. Lifting the State Up
+
+When multiple sibling components need to know about each other (e.g., "If Accordion A opens, Accordion B must close"), they cannot manage their own state.
+
+* **The Solution:** You "lift" the state up to their closest common parent.
+* The parent holds a state variable (like `activeIndex`) and passes a **setter function** down to the children via props. When a child is clicked, it calls that function, updating the parent's state, which then re-renders all children with the new data.
+
+### 4. Prop Drilling
+
+React has a strict one-way data flow (top-down).
+
+* **The Problem:** If you need to pass user data from the root `<App/>` down to a deeply nested `<ProfileBadge/>`, you have to pass it as a prop through every single intermediate component, even if those middle components don't care about the data.
+* This creates messy, tightly-coupled code known as **Prop Drilling**.
+
+### 5. React Context API (The Global Store)
+
+Context API solves Prop Drilling. It allows you to create a "Global Store" of data that any component in your app can access directly, completely bypassing the middleman components.
+
+* **`createContext`:** Creates the context store with a default value.
+* **`useContext`:** The hook used in functional components to read the data.
+* **`<Context.Provider>`:** A wrapper component that allows you to override the default value and pass *new* data (and even state setter functions) to the entire app or a specific portion of the app.
+* **Nested Providers:** You can nest multiple Providers. A component will always read the data from the *closest* Provider above it in the tree.
+
+---
+
+## 📝 Quick Code Reference (Episode 11)
+
+**1. Higher-Order Component (HOC)**
+
+* **Input:** A Component.
+* **Output:** A new Component with enhanced UI/logic.
+
+```javascript
+export const withVegLabel = (RestaurantCard) => {
+  // Returns a new component function
+  return (props) => {
+    return (
+      <div className="relative">
+        <label className="absolute bg-green-600 text-white">🟢 PURE VEG</label>
+        {/* Pass all original props down to the original component */}
+        <RestaurantCard {...props} /> 
+      </div>
+    );
+  };
+};
+
+// Usage: const VegCard = withVegLabel(RestaurantCard);
+
+```
+
+**2. Lifting State Up (Controlled Accordion)**
+
+* **Parent Logic:** Holds the index, passes the boolean condition and the setter function.
+
+```javascript
+// Inside Parent (RestaurantMenu)
+const [showIndex, setShowIndex] = useState(0);
+
+// Rendering the child
+<RestaurantCategory 
+  showItem={index === showIndex} 
+  setShowIndexFn={() => setShowIndex(prevIndex === index ? null : index)} 
+/>
+
+```
+
+**3. Context API (Create & Consume)**
+
+* **Create:** `const UserContext = createContext({ name: "Default" });`
+* **Consume (Functional):** `const { name } = useContext(UserContext);`
+* **Consume (Class-Based):**
+
+```javascript
+<UserContext.Consumer>
+  {(data) => <h1>{data.name}</h1>}
+</UserContext.Consumer>
+
+```
+
+**4. Context API (Provide & Update)**
+
+* **Logic:** Wrap the app in a Provider and pass down state variables and their setter functions so nested components can update the global store.
+
+```javascript
+const App = () => {
+  const [userName, setUserName] = useState("Sumit");
+  return (
+    <UserContext.Provider value={{ loggedInUser: userName, setUserName }}>
+      <Header />
+    </UserContext.Provider>
+  );
+}
+
+```
+
+---
+
+## 🎯 Interview Questions (Episode 11)
+
+**Q1: What is a Higher-Order Component (HOC)? Give a real-world use case.**
+
+* **Answer:** An HOC is a function that takes a component and returns a new, enhanced component. It is used to reuse component logic. A real-world use case is an authentication wrapper: `withAuth(Dashboard)`. The HOC checks if a user is logged in; if yes, it returns the Dashboard, if no, it redirects to the login page.
+
+**Q2: Explain the difference between a Controlled and an Uncontrolled Component.**
+
+* **Answer:** An uncontrolled component manages its own internal state using hooks like `useState` or a `ref` to the DOM. A controlled component does not have its own local state; instead, its behavior and displayed data are entirely controlled by props passed down from its parent component.
+
+**Q3: What is "Prop Drilling" and how do you avoid it?**
+
+* **Answer:** Prop drilling occurs when you need to pass data from a top-level component down to a deeply nested child component, forcing you to pass the props through multiple intermediate components that don't actually need the data. You can avoid it by using the React Context API or a state management library like Redux.
+
+**Q4: In a class-based component, since you cannot use the `useContext` hook, how do you read data from a React Context?**
+
+* **Answer:** You must use the `<Context.Consumer>` wrapper component. It requires a render prop—a function inside its children that receives the context data as an argument and returns JSX.
+
+**Q5: What is the difference between React Context API and Redux? Which one should I use?** *(Answering your final question!)*
+
+* **Answer:** React Context API is built directly into React and is best for low-frequency updates like Theme (Light/Dark mode), User Authentication status, or Localization. However, Context is not optimized for high-frequency data changes; whenever a Context value changes, *every* component consuming that context re-renders.
+Redux is a heavy-duty, third-party state management library. It is optimized for large-scale applications with complex, rapidly changing data (like a live trading dashboard or a complex shopping cart), as it selectively re-renders only the components that listen to the specific slice of data that changed.
+
+---
