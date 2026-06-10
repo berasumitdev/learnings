@@ -312,3 +312,213 @@ upcoming lecture ------ react context api - handle data
 --------------------------------------
 props drilling
 -------------------------------------
+
+
+when application big passing data is one comp to one cop hard
+
+-- react data flow one direction stream 
+
+
+we haveto pass through ech child component parent(dummy data)->child1>child2->child3->fincl child(dummy data)
+
+
+in noot a godd way pass props drilling doen -> concept props drilling
+
+https://react.dev/learn/passing-data-deeply-with-context
+
+ye swe haveto use props .. it very important thigs but props drilling w ehaveto avoid .. 1 2 level is okey ... but large applictaion --
+
+we need some global data any plec anyone  can access data-> recat give super power react context 
+
+
+
+-- use case
+- logged in data user information use in many places 
+- app theme 
+there is some data we nee in mayplace anywhewe in app fo that we haveto uee context
+
+
+central store -> resolve props drilling
+
+one way to resolve is context api
+
+
+--------exmaple
+UserConext ==> give loggeed in user information
+
+
+
+import { createContext } from "react"
+
+const UserContext=createContext({
+  loggedInUse:"Default User"
+})
+
+
+export default UserContext;
+
+
+
+react give us a hook to accces context
+
+
+// get context valus
+const data=useContext(UserContext);
+
+paass what context value we wanto get
+
+wecan crete multile context
+
+// get context valus
+const data=useContext(UserContext);
+
+console.log("contextdata",data)
+contextdata {loggedInUser: 'Default User'}
+
+should we give lla data to context then we not nee dtpropes? no not when data require many places then use
+
+[IMPORTANT]
+but in calss based component if we wnato use context.. there is no hooks then how we use?
+we cant use useContext();
+
+how to use there?
+
+WHEN WE CREATE CONTEXT GIVE GIVE POWE OF CONSUMER ALSO
+
+2 way we can get/consume data from context -> useContext() new fn way
+
+
+
+other way <UserContext.Consumer>
+
+
+we havet wriet jsx 
+call a callback 
+
+{
+  (data)=>console.log("context consumer data",data)
+}
+
+</UserContext.Consumer>
+
+context consumer data {loggedInUser: 'Default User'}
+
+
+thats how we can do in  class based componenet
+
+componentWillUnmount(){
+   console.log("parent component will unmount call just befor component remove from ui");
+
+
+   clearInterval(this.timer)
+}
+
+  // render method return some jsx
+  render(){
+
+    console.log("--parent render call--");
+
+    console.log("api-data",this.state.githubData)
+
+
+    return (
+      <div className="user-card">
+        <div>
+          Logged in user from context:
+
+          <UserContext.Consumer>
+            {
+              (context_data)=>{
+                console.log("context consumer data",context_data)
+              
+                return <h1>{context_data.loggedInUser}</h1>;
+              }
+            }
+          </UserContext.Consumer>
+        </div>
+        <h2 className="user-title">Class Based User Card</h2>
+
+        <h4>Class based state-- count: {this.state.count}</h4>
+-------
+
+REAL LIFE ANALOGY
+
+how to chage /modify data the context
+
+
+like after login replece acutl data to loggedInUser data
+
+
+// MOCK UPDATE/MODIFY THE CONTEXT STORE DATA
+const [userInfo,setUserInfo]=useState();
+
+useEffect(()=>{
+
+  // mock user data
+  const data={
+    name:"sumit bera"
+  };
+
+  setUserInfo(data.name)
+
+
+  // how doe we pass the new-data to context store?
+
+  // -- we have to sue context provider
+},[])
+
+
+
+    // wh haveto wrap whole app with provider
+    <UserContext.Provider value={{loggedInUser:userName}}>
+      <div className="app">
+        <h1 className=" text-red-500 underline ">Tailwind CSS use PostCss</h1>
+        <Header />
+        <Outlet />
+        <Footer />
+      </div>
+    </UserContext.Provider>
+
+if we jsut wrap with oly hedy only heder update other place us edefault vaue of context store
+
+
+      <div className="app">
+    
+       <UserContext.Provider value={{loggedInUser:userName}}>
+        <Header />
+    </UserContext.Provider>
+        <Outlet />
+        <Footer />
+      </div>
+
+we can use for a specfic portion
+
+
+hw can do nested provider??
+
+ <UserContext.Provider value={{loggedInUser:userName}}>
+    <div className="app">
+      
+       <UserContext.Provider value={{loggedInUser:"elon mask}}>
+        <Header />
+    </UserContext.Provider>
+        <Outlet />
+        <Footer />
+      </div>
+
+       </UserContext.Provider>
+
+
+       is this evn correct
+
+      ?
+
+  yes this is parfectly valid code  
+
+  wrao part use specific value
+
+  ----------------------------
+
+  another super power of context
+
+  in a input field if we cahge any value we want live update in context api store 

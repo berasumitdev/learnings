@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import logo from "../../asset/download.jpeg"
 import { Link } from "react-router-dom";
 import NetworkStatusPill from "./NetworkStatusPill";
+import UserContext from "../utils/UserContext";
 const Header = () => {
 
   console.log("header render")
@@ -22,6 +23,19 @@ useEffect(function cb() {
 useEffect(function cb() {
   console.log("useEffect Called with dependency array --");
 }, [btnName]);
+
+
+
+
+
+// get context valus
+const data=useContext(UserContext);
+
+console.log("contextdata",data)
+// contextdata {loggedInUser: 'Default User'}
+
+
+
   // let btnNam="Login" 
   return (
     <div className="header">
@@ -45,6 +59,8 @@ useEffect(function cb() {
           <li>
             <Link to="/grocery">GROCERY</Link>
           </li>
+
+          <li>{data.loggedInUser}</li>
           <button
             onClick={() => {
               // btnNam="Logout"

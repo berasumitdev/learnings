@@ -1,5 +1,6 @@
 import React, { useEffect } from "react"
 import ChildClassComponent from "./ChildClassComponent";
+import UserContext from "../utils/UserContext";
 
 // React.Component is a class given by react library from which it inherit some property 
 
@@ -95,6 +96,19 @@ componentWillUnmount(){
 
     return (
       <div className="user-card">
+        <div>
+          Logged in user from context:
+
+          <UserContext.Consumer>
+            {
+              (context_data)=>{
+                console.log("context consumer data",context_data)
+              
+                return <h1>{context_data.loggedInUser}</h1>;
+              }
+            }
+          </UserContext.Consumer>
+        </div>
         <h2 className="user-title">Class Based User Card</h2>
 
         <h4>Class based state-- count: {this.state.count}</h4>

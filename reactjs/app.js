@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
 
 import Header from "./src/components/Header";
@@ -9,6 +9,7 @@ import About from "./src/components/About";
 import Contact from "./src/components/Contact";
 import Error from "./src/components/Error";
 import RestaurantMenu from "./src/components/RestaurantMenu";
+import UserContext from "./src/utils/UserContext";
 // import Grocery from "./src/components/Grocery";
 
 // lazy loading
@@ -16,29 +17,54 @@ const Grocery=lazy(()=>import("./src/components/Grocery"))
 
 console.log(<Footer />);
 const AppLayout = () => {
+
+
+// MOCK UPDATE/MODIFY THE CONTEXT STORE DATA
+const [userName,setUserName]=useState();
+
+useEffect(()=>{
+
+  // mock user data
+  const data={
+    name:"sumit bera"
+  };
+
+  setUserName(data.name)
+
+
+  // how doe we pass the new-data to context store?
+
+  // -- we have to sue context provider
+},[])
+
+
   return (
-    <div className="app">
-      <h1 className=" text-red-500 underline ">Tailwind CSS use PostCss</h1>
-      <Header />
-      {/* write some condition to render child route */}
 
-      {/* path = / render body */}
-      {/* path = /about render about */}
-      {/* path = /contact render contact */}
+    // wh haveto wrap whole app with provider
+    <UserContext.Provider value={{loggedInUser:userName}}>
+      <div className="app">
+        <h1 className=" text-red-500 underline ">Tailwind CSS use PostCss</h1>
+        <Header />
+        {/* write some condition to render child route */}
 
-      {/* we wanto push children over here accordint to route */}
+        {/* path = / render body */}
+        {/* path = /about render about */}
+        {/* path = /contact render contact */}
 
-      {/* how? */}
+        {/* we wanto push children over here accordint to route */}
 
-      {/* react router dom give outlet */}
+        {/* how? */}
 
-      {/* when path chages out let filled with defin component  */}
+        {/* react router dom give outlet */}
 
-      <Outlet />
+        {/* when path chages out let filled with defin component  */}
 
-      {/* <Body /> */}
-      <Footer />
-    </div>
+        <Outlet />
+
+        {/* <Body /> */}
+        <Footer />
+      </div>
+    </UserContext.Provider>
   );
 };
 
