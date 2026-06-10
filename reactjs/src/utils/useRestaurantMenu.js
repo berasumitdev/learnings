@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect,useState } from "react";
 
 const useRestaurantMenu = (resId) => {
   // local state variable for hook
@@ -12,7 +12,7 @@ const useRestaurantMenu = (resId) => {
 
   async function fetchData() {
     const data = await fetch(
-      `https://namastedev.com/api/v1/listRestaurantMenu/${res.resId}`,
+      `https://namastedev.com/api/v1/listRestaurantMenu/${resId}`,
     );
     // readble stream
     const json = await data.json();

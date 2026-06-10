@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import RestaurantMenuCard from "./RestaurantMenuCard";
+import RestaurantMenuCard from "./ItemList";
 import useRestaurantMenu from "../utils/useRestaurantMenu";
+import RestaurantCategory from "./RestaurantCategory";
 
 export default function RestaurantMenu() {
   const res = useParams();
 
-  console.log("paras res:", res);
+  // console.log("paras res:", res);
 
   // const [resMenu, setResMenu] = useState(null);
 
@@ -26,12 +27,12 @@ export default function RestaurantMenu() {
   //   setResMenu(json.data);
   // }
 
-
   // USING CUSTOM HOOM
-  const resMenu=useRestaurantMenu();
+  const resMenu = useRestaurantMenu(res.resId);
 
   if (!resMenu) return <h1>Loading...</h1>;
 
+  // filter categories card item
   const categories =
     resMenu?.cards?.[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards?.filter(
       (card) =>
@@ -46,22 +47,31 @@ export default function RestaurantMenu() {
   // return <h1>Restaurant Id:{res.resId}</h1>;
 
   return (
-    <div className="restaurant-menu">
+    <div>
       <h1 className="restaurant-title">
         {resMenu?.cards?.[2]?.card?.card?.info?.name}
       </h1>
 
+      {/* NOW WE IMPLEMENT ACCORDIAN MENU  */}
       {categories.map((category) => (
-        <div key={category.card.card.title}>
-          <h2 className="category-title">{category.card.card.title}</h2>
+        <RestaurantCategory
+          key={category.card.card.title}
+          data={category.card.card}
+        />
+        // <div key={category.card.card.title}>
+        //   <h2 className="font-bold">
+        //     {category.card.card.title}
 
-          {category.card.card.itemCards.map((item) => (
-            <RestaurantMenuCard
-              key={item.card.info.id}
-              menuItem={item.card.info}
-            />
-          ))}
-        </div>
+        //     {/* {categories.card.card.itemCards.length()} */}
+        //   </h2>
+
+        //   {category.card.card.itemCards.map((item) => (
+        //     <RestaurantMenuCard
+        //       key={item.card.info.id}
+        //       menuItem={item.card.info}
+        //     />
+        //   ))}
+        // </div>
       ))}
     </div>
   );

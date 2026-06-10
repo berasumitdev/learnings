@@ -51,3 +51,38 @@ export const RestaurantCard = (props) => {
     </div>
   );
 };
+
+
+// HIGHER ORDER COMPONENT HANDSON PRACTICE
+
+// veg lable hight order component
+
+//   take RestaurentCard component => return enhanced   RestaurentCard component
+export const withVegLabelHOC=(RestaurantCard)=>{
+
+
+  // return a  new component / function which return some peace of jsx
+
+
+  // new component props get in return fn/compoenet
+
+  return (props)=>{
+
+    console.log(props)
+
+    return (
+      <div className="relative">
+        <span className="absolute top-2 left-2 z-10 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-md shadow-md">
+          🟢 PURE VEG
+        </span>
+
+{/* destructure props */}
+
+{/* resdata={data} */}
+        <RestaurantCard {...props}/>
+      </div>
+    );
+  }
+
+
+}
