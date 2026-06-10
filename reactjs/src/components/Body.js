@@ -2,10 +2,11 @@ import { resObjData } from "../data";
 import { RestaurantCard, withVegLabelHOC } from "./RestaurantCard";
 
 // some react team write this code as named export
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import Shimmer from "./Shimmer";
 
 import { Link } from "react-router-dom";
+import UserContext from "../utils/UserContext";
 
 // let resList=resObjData.data.data.cards[1].card.card.gridElements.infoWithStyle.restaurants;
 
@@ -31,6 +32,8 @@ export const Body = () => {
   // searching functionality
 
   const [searchText, setSearchText] = useState("");
+
+
 
   // console.log(filterResList)
 
@@ -71,6 +74,12 @@ export const Body = () => {
   const RestaurantCardVeg = withVegLabelHOC(RestaurantCard);
 
   // console.log("veg card component->", RestaurantCardVeg);
+
+
+
+  // get function to update the context value
+
+  const {loggedInUser,setUserName}=useContext(UserContext)
 
   if (loading) {
     return <Shimmer />;
@@ -139,6 +148,21 @@ export const Body = () => {
       >
         clear filter
       </button>
+
+      <div className="border w-6/12">
+
+        <input
+          type="text"
+          placeholder="updated value..."
+          value={loggedInUser}
+          onChange={(e) => {
+setUserName(e.target.value)
+
+          }}
+        />
+      </div>
+
+
       <div className="res-container">
         {/* now we do functional programming using map */}
         {/* i know array map function is usued to transform array but why we use map to shoe data to ui --> becuse it also transform data to ui */}
@@ -150,14 +174,12 @@ export const Body = () => {
             <Link key={data.info.id} to={`/restaurant/${data.info.id}`}>
               {/* <RestaurantCard resData={data} /> */}
 
-
-{/* HIGHER ORDER COMPONENT -> IF VEG CALL HOC OTHRWISE CALL NORMAL CARD  */}
+              {/* HIGHER ORDER COMPONENT -> IF VEG CALL HOC OTHRWISE CALL NORMAL CARD  */}
               {data.info.veg ? (
                 <RestaurantCardVeg resData={data} />
               ) : (
                 <RestaurantCard resData={data} />
-              )
-              }
+              )}
             </Link>
           ))
         )}

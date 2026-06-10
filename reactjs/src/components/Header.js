@@ -50,7 +50,10 @@ console.log("contextdata",data)
             <NetworkStatusPill />
           </li>
           <li>
-            <a href="/about">About us</a>
+            <Link to="/">Home</Link>
+          </li>
+          <li>
+            <Link to="/about">About us</Link>
           </li>
           <li>
             <Link to="/contact">Cart</Link>

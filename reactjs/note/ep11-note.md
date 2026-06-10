@@ -522,3 +522,34 @@ hw can do nested provider??
   another super power of context
 
   in a input field if we cahge any value we want live update in context api store 
+
+  [very important concept]
+
+    <UserContext.Provider value={{loggedInUser:userName,setUserName}}>  we can apss the function from applyout
+
+
+
+  we can pass the funtion 
+
+  const {loggedInUser,setUserName}=useContext(UserContext)
+
+     <input
+          type="text"
+          placeholder="updated value..."
+          value={loggedInUser}
+          onChange={(e) => {
+setUserName(e.target.value)
+
+          }}
+        />
+
+
+
+this update applace wrap inside provide ---
+
+
+evn the file import as lazy import still we cna gethet upadte velu to anyehwre 
+
+
+
+

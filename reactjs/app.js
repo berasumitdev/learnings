@@ -41,7 +41,7 @@ useEffect(()=>{
   return (
 
     // wh haveto wrap whole app with provider
-    <UserContext.Provider value={{loggedInUser:userName}}>
+    <UserContext.Provider value={{loggedInUser:userName,setUserName}}>
       <div className="app">
         <h1 className=" text-red-500 underline ">Tailwind CSS use PostCss</h1>
         <Header />
