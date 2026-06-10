@@ -144,3 +144,171 @@ we will make accordion menu based on categroy show hide menu
 
 - accordian header
 - accordian body
+
+---
+do handson build accordian fromscratch
+----------------------
+
+
+
+good devloper senior devloper use ![alt text](image-9.png)
+
+flamegerph tool -- learn how to use react dev tool
+
+-------------------
+now makeanother feture [very very important]
+
+-- if we open one accodrion,close other 
+
+* previosly oll res catroty mainiatn taion own state
+
+
+function RestaurantCategory({ data }) {
+
+  const [showItem,setShowItem]=useState(false);
+
+  const handleClick=()=>{
+setShowItem(!showItem);
+  }
+
+
+  return (
+    <div>
+      <div>
+        <span onClick={() => handleClick()}>
+          ⌄
+        </span>
+      </div>
+      {showItem && <ItemList items={data.itemCards} />}
+    </div>
+  );
+}
+
+export default RestaurantCategory;
+
+
+how to make the behavio if i opn the one acordion close other categry 
+
+??
+[vvi]
+
+*lifting the state up* 
+
+-> we givethe powwer of show/expand list item from RestaurantCategory component to its parent component RestaurantMenu
+
+
+
+now RestaurentMenu controll it 
+
+[important interview question]
+jargon -> controlled and uncontrolled component
+
+now RestaurentCategory Component will become ontrolled component as it has no its own state insted its parent component RestaurentMenu will controll it
+
+
+if rescatry controll itself called un-controlled component
+
+
+  const [showItem,setShowItem]=useState(false);
+
+
+   <RestaurantCategory
+          key={category.card.card.title}
+          data={category.card.card}
+          showItem={showItem}
+        />
+
+        logic is 
+
+
+      {/* NOW WE IMPLEMENT ACCORDIAN MENU  */}
+      {categories.map((category,index) => (
+        <RestaurantCategory
+          key={category.card.card.title}
+          data={category.card.card}
+          showItem={index===0 && true }
+          // showItem={showItem}
+        />
+
+
+        we are controlling each category based on category index whato show 
+
+
+        at a time only one cacordian will open 
+
+        we tract index in  astate variable 
+        
+
+
+      const [showIndex,setShowItem]=useState(0)
+
+              {categories.map((category,index) => (
+        <RestaurantCategory
+          key={category.card.card.title}
+          data={category.card.card}
+          showItem={index===showIndex ?true:false }
+
+
+[very very inmportant concept]
+but how we call function?
+          
+can child modify state variable?? --directly not possible indirectly possible
+
+
+          {/* PARENT CONTROL COMPONENT */}
+      {/* NOW WE IMPLEMENT ACCORDIAN MENU  */}
+      {categories.map((category,index) => (
+        <RestaurantCategory
+          key={category.card.card.title}
+          data={category.card.card}
+          showItem={index===showIndex ?true:false }
+    setShowIndexFn={()=>setShowIndex(index)}
+          // showItem={showItem}
+        />
+
+
+
+
+function RestaurantCategory({ data,
+  
+  showItem,
+
+  // passing parent function
+  setShowIndexFn
+}) {
+
+
+  // state varibel will control to show itellist show or hide
+  // const [showItem,setShowItem]=useState(false);
+
+
+  // LIFTING THE STATE UP
+  const handleClick=()=>{
+// setShowItem(!showItem);
+
+setShowIndexFn();
+
+
+  } we ndirct trigger function calling that sethe cuurent index of accordion
+
+
+  important interview question--please good atthis concept---bythis concept advance concept we understnd lifting the state up
+
+https://react.dev/learn/sharing-state-between-components
+
+
+but one bug is there -- if we click on the sane accordion whic is alredy opn i acnt close it
+
+setShowIndex((prevIndex) => {
+  return prevIndex === index ? null : index;
+});
+
+React automatically passes the current state value into the callback.
+
+
+-------------------------------------
+upcoming lecture ------ react context api - handle data 
+
+--------------------------------------
+props drilling
+-------------------------------------

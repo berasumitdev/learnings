@@ -3,14 +3,26 @@ import ItemList from "./ItemList";
 
 // Restaurent category accordion menu component
 
-function RestaurantCategory({ data }) {
+function RestaurantCategory({ data,
+  
+  showItem,
+
+  // passing parent function
+  setShowIndexFn
+}) {
 
 
   // state varibel will control to show itellist show or hide
-  const [showItem,setShowItem]=useState(true);
+  // const [showItem,setShowItem]=useState(false);
 
+
+  // LIFTING THE STATE UP
   const handleClick=()=>{
-setShowItem(!showItem);
+// setShowItem(!showItem);
+
+setShowIndexFn();
+
+
   }
 
 
@@ -31,3 +43,7 @@ setShowItem(!showItem);
 }
 
 export default RestaurantCategory;
+
+
+
+

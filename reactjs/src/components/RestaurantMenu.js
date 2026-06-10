@@ -6,6 +6,17 @@ import RestaurantCategory from "./RestaurantCategory";
 
 export default function RestaurantMenu() {
   const res = useParams();
+//  LIFTING THE STATE UP
+  const [showItem,setShowItem]=useState(false);
+
+      //  at a time only one cacordian will open 
+
+      //   we tract index in  astate variable 
+
+
+      const [showIndex,setShowIndex]=useState(null)
+
+
 
   // console.log("paras res:", res);
 
@@ -52,11 +63,15 @@ export default function RestaurantMenu() {
         {resMenu?.cards?.[2]?.card?.card?.info?.name}
       </h1>
 
+{/* PARENT CONTROL COMPONENT */}
       {/* NOW WE IMPLEMENT ACCORDIAN MENU  */}
-      {categories.map((category) => (
+      {categories.map((category,index) => (
         <RestaurantCategory
           key={category.card.card.title}
           data={category.card.card}
+          showItem={index===showIndex ?true:false }
+    setShowIndexFn={()=>setShowIndex(index)}
+          // showItem={showItem}
         />
         // <div key={category.card.card.title}>
         //   <h2 className="font-bold">
