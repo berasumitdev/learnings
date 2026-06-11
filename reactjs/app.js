@@ -6,11 +6,15 @@ import { Body } from "./src/components/Body";
 import { Footer } from "./src/components/Footer";
 import { createBrowserRouter, Outlet, RouterProvider } from "react-router-dom";
 import About from "./src/components/About";
-import Contact from "./src/components/Contact";
+
 import Error from "./src/components/Error";
 import RestaurantMenu from "./src/components/RestaurantMenu";
 import UserContext from "./src/utils/UserContext";
 // import Grocery from "./src/components/Grocery";
+
+import { Provider } from "react-redux";
+import appStore from "./src/utils/appStore";
+import Cart from "./src/components/Cart";
 
 // lazy loading
 const Grocery=lazy(()=>import("./src/components/Grocery"))
@@ -39,8 +43,13 @@ useEffect(()=>{
 
 
   return (
+// REACT-REDUX PROVIDER
 
-    // wh haveto wrap whole app with provider
+<Provider store={appStore}>
+
+
+{/* 
+    we haveto wrap whole app with provider */}
     <UserContext.Provider value={{loggedInUser:userName,setUserName}}>
       <div className="app">
         <h1 className=" text-red-500 underline ">Tailwind CSS use PostCss</h1>
@@ -65,6 +74,8 @@ useEffect(()=>{
         <Footer />
       </div>
     </UserContext.Provider>
+
+    </Provider>
   );
 };
 
@@ -90,8 +101,8 @@ const appRouterConfig = createBrowserRouter([
       },
 
       {
-        path: "/contact",
-        element: <Contact />,
+        path: "/cart",
+        element: <Cart />,
       },
 
       // dynamic restaurant specific menu

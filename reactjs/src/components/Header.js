@@ -3,6 +3,7 @@ import logo from "../../asset/download.jpeg"
 import { Link } from "react-router-dom";
 import NetworkStatusPill from "./NetworkStatusPill";
 import UserContext from "../utils/UserContext";
+import { useSelector } from "react-redux";
 const Header = () => {
 
   console.log("header render")
@@ -36,6 +37,14 @@ console.log("contextdata",data)
 
 
 
+// get cart data from redux store 
+// now we subscribing to the store using selector 
+
+// this give access to the store but we haveto tell whice slice we need 
+const cartItems=useSelector((store)=>store.cart.items)
+
+console.log(cartItems)
+
   // let btnNam="Login" 
   return (
     <div className="header">
@@ -56,7 +65,7 @@ console.log("contextdata",data)
             <Link to="/about">About us</Link>
           </li>
           <li>
-            <Link to="/contact">Cart</Link>
+            <Link className="font-bold" to="/cart">Cart ({cartItems.length} items)</Link>
           </li>
 
           <li>
