@@ -1,8 +1,16 @@
 import React from 'react'
-
+import {useDispatch, useSelector} from "react-redux"
+import { clearCart } from '../utils/cartSlice';
 export default function Cart() {
 
+  const dispatch=useDispatch();
+
+  // from wholw store we only want cart items
   const cartItems = useSelector((store) => store.cart.items);
+
+  const removeCart=()=>{
+    dispatch(clearCart())
+  }
 
 
   if (cartItems.length === 0) {
@@ -58,7 +66,7 @@ export default function Cart() {
                     ₹{(info.price || info.defaultPrice) / 100}
                   </span>
 
-                  <button className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">
+                  <button className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg" onClick={removeCart}>
                     Remove
                   </button>
                 </div>

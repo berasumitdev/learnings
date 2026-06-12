@@ -282,3 +282,128 @@ import { addItem } from "../utils/cartSlice";
    onClick={handleAddItem}>
    onClick={()=>handleAddItem(item)}>
    onClick={handleAddItem(item)}>
+
+
+   <!-- remove specific item -->
+   Step 2: Update Reducer
+
+Use filter():
+
+removeItem: (state, action) => {
+  state.items = state.items.filter(
+    (item) => item.card.info.id !== action.payload
+  );
+},
+How It Works
+
+Suppose:
+
+[
+  { id: "item_101" },
+  { id: "item_102" },
+  { id: "item_103" }
+]
+
+Remove:
+
+dispatch(removeItem("item_102"));
+
+Filter creates:
+
+[
+  { id: "item_101" },
+  { id: "item_103" }
+]
+
+
+# very very important note
+when you subscribe to a store; make sure we subscribe - specific part odf the store
+
+other wise it will be huge parformance issue/loss
+we cal also do 
+const store=useSelctor((store)=>store)
+const cartItem=store.cart,items
+ both code is same - it alos works --- but it will very performnace issue 
+
+ alwsy use in code na interview subscribe specific part to store , we dont wanto subscribe hwile store 
+
+  const cartItems = useSelector((store) => store.cart.items);
+
+it is only effect when item change - becareful in that case
+
+-----------------verw important interview question---------------------------
+
+there is a lot of confution in reducer -- jut remember
+
+appStore global store has a big reducer 1name *reducer* -- in slice we have multiple reducers action present *reducers* untimately it combile on eobject reducer we export
+
+earlier when we wrire vanilla redux 
+- we should not mutate state
+- we have to create/copy newState=[...state]
+
+
+- now we can/have to directly modify function in redux toolkit
+
+explain this in interview
+
+---------
+
+alos one things addItem: (state, action) => {
+      state.items.push(action.payload);
+    },
+ we dont haveto tell return anything redux do it automatically
+
+
+ ---------
+
+   addItem: (state, action) => {
+
+    here though we directy mutate the state behind the scne redux actully do  crete copy of it 
+    but devloper dont havto do it (all logic abstructed) immerjs use this
+
+
+      state.items.push(action.payload);
+    },
+
+
+redux use behind the scne *Immer* library-> (German for: always) is a tiny package that allows you to work with immutable state in a more convenient way.
+
+![alt text](image-12.png)
+
+<!-- original state=["pizza] -->
+thsta why the clearCart:(state,payload)=>{
+  state:["aksay"] -> this will not work as as we are not mutate the stae it just refence it
+state=[]
+  kind of ccgatein the log=cal variable empy
+
+  we have to update using filter
+   state.items = state.items.filter(
+    (item) => item.card.info.id !== action.payload
+  );
+}
+wxplain it more clerly
+
+proxy object
+import { current } from"@reduxjs/toolkit"
+current(state) consol log
+----
+
+RTK say either we can mutate the state 
+
+or return -- return value will replaced 
+
+original state {itmes:["pizza]}
+    clearCart: (state) => {
+      state.items.length = 0;
+
+      or return {utems:[]}
+    },
+
+    --- redux devtools
+
+
+    hw go redux doc read baout rtk query previosly use redux thunk , middleware
+
+    now we have rtk query  https://redux-toolkit.js.org/rtk-query/overview
+
+    

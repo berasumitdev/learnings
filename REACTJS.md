@@ -948,3 +948,344 @@ const App = () => {
 Redux is a heavy-duty, third-party state management library. It is optimized for large-scale applications with complex, rapidly changing data (like a live trading dashboard or a complex shopping cart), as it selectively re-renders only the components that listen to the specific slice of data that changed.
 
 ---
+
+# Episode 12 — Redux Store: Deep Dive
+
+> **Series:** Namaste React — Akshay Saini  
+> **Topic:** Global state management with Redux Toolkit + React-Redux  
+> **Focus:** Cart functionality — read, write, and slice architecture
+
+---
+
+## 1. Why Redux?
+
+Redux is a **separate JS library** — it is not part of React. It operates in the **data layer** of your application.
+
+**It is NOT mandatory.** Use it only when:
+- The application is large-scale
+- The data layer is heavy with lots of state interactions
+- Multiple unrelated components need to share and sync state
+
+> Zustand is a modern alternative with a similar concept but simpler API.
+
+---
+
+## 2. The Two Redux Libraries
+
+| Library | Purpose |
+|---|---|
+| `react-redux` | Bridge between React and Redux (provides `Provider`, `useSelector`, `useDispatch`) |
+| `@reduxjs/toolkit` (RTK) | The modern, standard way to write Redux logic |
+
+**Install both:**
+```bash
+npm install @reduxjs/toolkit react-redux
+```
+
+![Redux Toolkit Overview](./reactjs/note/image-10.png)
+
+### Why RTK over Vanilla Redux?
+
+Vanilla Redux had three well-known pain points that RTK solves:
+
+1. Store configuration was too complicated
+2. Required many extra packages to be useful
+3. Required too much boilerplate code
+
+---
+
+## 3. Core Architecture
+
+```
+Component
+   │
+   │  dispatch(action)          useSelector(store => store.cart.items)
+   ▼                                              ▲
+Redux Store  ──────────────────────────────────────
+   │
+   ├── cart slice   { items: [] }
+   ├── user slice   { name, token }
+   └── ...
+```
+
+![Redux Data Flow](./reactjs/note/image-11.png)
+
+### Key Terminology
+
+| Term | What it means |
+|---|---|
+| **Store** | One big global JS object — the single source of truth |
+| **Slice** | Logical partition of the store (e.g., `cartSlice`, `userSlice`) |
+| **Reducer** | A function inside a slice that updates state |
+| **Action** | An event dispatched by a component to trigger a reducer |
+| **Dispatch** | The mechanism to send an action to the store |
+| **Selector** | A function to read (subscribe to) a specific piece of the store |
+
+---
+
+## 4. Implementation: Step by Step
+
+### Step 1 — Create the Redux Store
+
+```js
+// src/utils/appStore.js
+import { configureStore } from "@reduxjs/toolkit";
+import cartReducer from "./cartSlice";
+
+const appStore = configureStore({
+  reducer: {
+    cart: cartReducer,
+    // user: userReducer,  // add more slices here
+  },
+});
+
+export default appStore;
+```
+
+> `configureStore` is from RTK. The `reducer` key here is the **root reducer** — it combines all slice reducers into one.
+
+---
+
+### Step 2 — Connect the Store to React (Bridge)
+
+Wrap your entire app with `<Provider>` from `react-redux`:
+
+```jsx
+// src/App.js
+import { Provider } from "react-redux";
+import appStore from "./utils/appStore";
+
+const App = () => {
+  return (
+    <Provider store={appStore}>
+      <Header />
+      <Outlet />
+      <Footer />
+    </Provider>
+  );
+};
+```
+
+---
+
+### Step 3 — Create a Slice
+
+```js
+// src/utils/cartSlice.js
+import { createSlice } from "@reduxjs/toolkit";
+
+const cartSlice = createSlice({
+  name: "cart",
+
+  initialState: {
+    items: [],
+  },
+
+  reducers: {
+    addItem: (state, action) => {
+      state.items.push(action.payload);  // direct mutation ✅ (Immer handles it)
+    },
+
+    removeItem: (state, action) => {
+      // Remove a specific item by id
+      state.items = state.items.filter(
+        (item) => item.card.info.id !== action.payload
+      );
+    },
+
+    clearCart: (state) => {
+      state.items.length = 0;
+      // OR: return { items: [] };  ← both are valid in RTK
+    },
+  },
+});
+
+// Export actions (used in components to dispatch)
+export const { addItem, removeItem, clearCart } = cartSlice.actions;
+
+// Export reducer (used in appStore)
+export default cartSlice.reducer;
+```
+
+> When `createSlice` runs, it returns an object shaped like:
+> ```js
+> {
+>   actions: { addItem, removeItem, clearCart },
+>   reducer: <combined reducer function>
+> }
+> ```
+> That's why we export these two separately.
+
+---
+
+### Step 4 — Read from the Store (Selector)
+
+Use the `useSelector` hook from `react-redux`:
+
+```jsx
+// Header.jsx
+import { useSelector } from "react-redux";
+
+const Header = () => {
+  // ✅ Subscribe to ONLY the specific slice you need
+  const cartItems = useSelector((store) => store.cart.items);
+
+  return (
+    <Link to="/cart">Cart ({cartItems.length} items)</Link>
+  );
+};
+```
+
+---
+
+### Step 5 — Write to the Store (Dispatch)
+
+Use the `useDispatch` hook from `react-redux`:
+
+```jsx
+// FoodItem.jsx
+import { useDispatch } from "react-redux";
+import { addItem } from "../utils/cartSlice";
+
+const FoodItem = ({ item }) => {
+  const dispatch = useDispatch();
+
+  const handleAddItem = () => {
+    dispatch(addItem(item));
+    // Internally Redux converts this to: { type: "cart/addItem", payload: item }
+  };
+
+  return (
+    <button onClick={() => handleAddItem(item)}>Add to Cart</button>
+  );
+};
+```
+
+---
+
+## 5. Very Important: Selector Performance
+
+**Always subscribe to a specific slice, never the entire store.**
+
+```js
+// ❌ BAD — re-renders on ANY store change
+const store = useSelector((store) => store);
+const cartItems = store.cart.items;
+
+// ✅ GOOD — re-renders ONLY when cart.items changes
+const cartItems = useSelector((store) => store.cart.items);
+```
+
+This is a **common interview question** — know why over-subscribing causes performance issues.
+
+---
+
+## 6. Very Important: Mutation in RTK vs Vanilla Redux
+
+### Vanilla Redux — NEVER mutate state directly
+```js
+// Old way — always return a new copy
+case "ADD_ITEM":
+  return { ...state, items: [...state.items, action.payload] };
+```
+
+### Redux Toolkit — ALWAYS mutate directly (or return a new value)
+```js
+// New way — mutate directly using Immer under the hood
+addItem: (state, action) => {
+  state.items.push(action.payload);  // ✅ looks like mutation, but is safe
+},
+```
+
+**Why?** RTK uses **Immer.js** internally. Immer wraps the state in a Proxy object, intercepts your mutations, and produces a new immutable copy behind the scenes. You never see this — it's abstracted away.
+
+![Immer Proxy Flow](./reactjs/note/image-12.png)
+
+> Use `import { current } from "@reduxjs/toolkit"` and `console.log(current(state))` to inspect the real state value inside a reducer during debugging.
+
+### The `clearCart` gotcha
+
+```js
+// ❌ This does NOT work — you're reassigning a local variable, not mutating the proxy
+clearCart: (state) => {
+  state = [];  // broken — just reassigns the local reference
+},
+
+// ✅ Option 1: Mutate the existing array
+clearCart: (state) => {
+  state.items.length = 0;
+},
+
+// ✅ Option 2: Return a brand-new state (RTK will use the return value)
+clearCart: (state) => {
+  return { items: [] };
+},
+```
+
+**RTK rule:** Either **mutate** the state OR **return** a new value. Never both.
+
+---
+
+## 7. Clarifying `reducer` vs `reducers`
+
+A frequent source of confusion:
+
+| | Name | What it is |
+|---|---|---|
+| `appStore` (configureStore) | `reducer` (singular) | The **root reducer** — combines all slice reducers |
+| `cartSlice` (createSlice) | `reducers` (plural) | Individual action-handler functions inside a slice |
+
+The slice's `reducers` object gets compiled into one exported `reducer` function, which you register in `configureStore`.
+
+---
+
+## 8. onClick Variants — Homework Answer
+
+```jsx
+// Variant 1 — calls handleAddItem with no args on click
+onClick={handleAddItem}
+
+// Variant 2 — calls handleAddItem with `item` on click (correct for passing data)
+onClick={() => handleAddItem(item)}
+
+// Variant 3 — calls handleAddItem(item) IMMEDIATELY on render, not on click ❌
+onClick={handleAddItem(item)}
+```
+
+Use **Variant 2** when you need to pass an argument. Variant 3 is a classic React bug — it invokes the function during render.
+
+---
+
+## 9. What to Read Next
+
+- **RTK Query** — the modern replacement for `redux-thunk` and middleware for data fetching  
+  Docs: https://redux-toolkit.js.org/rtk-query/overview
+- Redux DevTools Extension — inspect dispatched actions and state diffs in the browser
+
+---
+
+## 10. Interview Questions (Episode 12)
+
+**Q1. What is Redux and when should you use it?**  
+Redux is a predictable global state management library. Use it in large-scale apps where multiple components need to share and synchronize complex state. It is not mandatory — for simpler apps, Context API or Zustand may be sufficient.
+
+**Q2. What is the difference between Redux Toolkit and vanilla Redux?**  
+Vanilla Redux required manual store setup, separate `combineReducers`, immutable spread operators, and lots of boilerplate. RTK provides `configureStore`, `createSlice`, and built-in Immer integration — dramatically reducing boilerplate while enforcing best practices.
+
+**Q3. Why can you mutate state directly in RTK but not in vanilla Redux?**  
+RTK uses Immer.js under the hood. Immer wraps the state in a JavaScript Proxy. When your reducer "mutates" state, Immer intercepts those operations and produces a new immutable copy. In vanilla Redux, there is no such abstraction — direct mutation would corrupt the state reference.
+
+**Q4. What is the performance implication of over-subscribing to the Redux store?**  
+`useSelector` triggers a re-render whenever the selected value changes. If you subscribe to the entire store (`store => store`), your component re-renders on every single state change across the whole app — even unrelated slices. Always select the minimum specific slice you need.
+
+**Q5. Explain the data flow in Redux.**  
+User interaction → component calls `dispatch(action)` → Redux matches the action to a reducer in the corresponding slice → reducer updates the state → any component subscribed via `useSelector` to that slice re-renders with the new value.
+
+**Q6. What is a slice in Redux Toolkit?**  
+A slice is a logical partition of the global store for a specific feature (e.g., cart, user, notifications). It is created with `createSlice` and encapsulates the initial state, reducer functions, and auto-generated action creators for that feature.
+
+**Q7. What are the two valid ways to update state in an RTK reducer?**  
+Either mutate the state object directly (Immer handles the copy), or return a completely new state object. You must never do both in the same reducer — RTK will throw a warning.
+
+**Q8. What does `createSlice` return, and why do we export `slice.actions` and `slice.reducer` separately?**  
+`createSlice` returns an object containing `actions` (the auto-generated action creators for each reducer key) and `reducer` (the combined reducer function for the slice). We export them separately because `actions` are used in components to dispatch, while `reducer` is registered in `configureStore` to build the global store.
