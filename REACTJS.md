@@ -1,4 +1,16 @@
-# REACT JS
+# React JS Notes
+
+- [Episode 1: React Inception & Fundamentals](#episode-1-react-inception--fundamentals)
+- [Episode 2: Igniting Our App](#episode-2-igniting-our-app-the-build-pipeline)
+- [Episode 3: Laying the Foundation](#episode-3-laying-the-foundation-jsx--components)
+- [Episode 4: Talk is Cheap, Show Me the Code](#episode-4-talk-is-cheap-show-me-the-code-props-maps-and-keys)
+- [Episode 5: Let's Get Hooked](#episode-5-lets-get-hooked-state--react-fiber)
+- [Episode 6: Exploring the World](#episode-6-exploring-the-world-microservices--useeffect)
+- [Episode 7: Finding the Path](#episode-7-finding-the-path-react-router--spa-architecture)
+- [Episode 8: Class Components & The React Lifecycle](#episode-8-class-components--the-react-lifecycle)
+- [Episode 9: Optimizing Our App](#episode-9-optimizing-our-app-custom-hooks--lazy-loading)
+- [Episode 11: Data is the New Oil](#episode-11-data-is-the-new-oil-hocs-state-lifting--context-api)
+- [Episode 12: Redux Store Deep Dive](#episode-12--redux-store-deep-dive)
 
 # Episode 1: React Inception & Fundamentals
 
