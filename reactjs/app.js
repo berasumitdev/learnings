@@ -15,6 +15,7 @@ import UserContext from "./src/utils/UserContext";
 import { Provider } from "react-redux";
 import appStore from "./src/utils/appStore";
 import Cart from "./src/components/Cart";
+import Demo from "./src/components/Demo";
 
 // lazy loading
 const Grocery=lazy(()=>import("./src/components/Grocery"))
@@ -110,6 +111,11 @@ const appRouterConfig = createBrowserRouter([
       {
         path: "/restaurant/:resId",
         element: <RestaurantMenu />,
+      },
+
+      {
+path:"/demo",
+element:<Demo/>
       },
 
       {
