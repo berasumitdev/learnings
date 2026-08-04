@@ -435,3 +435,25 @@ public class UserService {
 This **is** a Spring bean because **Spring** created and manages it.
 
 ---
+
+
+* what happen whn we wants to inject muiple bean in dependeny injection get ambiguaty erro
+look into thismatter
+
+@primary annotaion
+
+condition on property -bean creted or not
+
+debug true in application porperty
+
+env> property file NOTIFICATION_TYPE=
+
+
+we can get all bean instances useing MAP
+
+comparison betwen spring farmework vs
+
+important topic
+auto_configuration
+
+i dont understnt too mucc ioc contaion applictaion context part
