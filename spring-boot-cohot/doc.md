@@ -1,9 +1,23 @@
+# Module 1: Introduction to Spring & Spring Boot
 ![alt text](image.png)
+
+# Module 2: Spring Boot MVC and RESTful APIs
 ![alt text](image-1.png)
+
+# Module 3: Hibernate and Spring Boot Data JPA
 ![alt text](image-2.png)
-# Module 4
+
+# Module 4: Production Ready Spring Boot Features
 ![alt text](image-3.png)
-# Module 5
+
+# Module 5: Spring Security Fundamentals
 ![alt text](image-4.png)
-# Module 6
+
+# Module 6: Spring Security Advanced
 ![alt text](image-5.png)
+
+# Module 7: Spring Boot Testing
+![alt text](image-6.png)
+
+# Module 8: Spring Boot Deployment with CI/CD
+![alt text](image-7.png)
