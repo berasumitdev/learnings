@@ -24,3 +24,6 @@
 
 # Module 10: Aspect Oriented Programming
 ![alt text](image-8.png)
+
+# Module 11: Caching and Concurrent Transaction Management
+![alt text](image-9.png)
