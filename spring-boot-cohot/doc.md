@@ -32,3 +32,6 @@
 ![alt text](image-10.png)
 # Module 13: Advanced Microservice Concepts
 ![alt text](image-11.png)
+
+# Module 14: Apache Kafka in Spring Boot
+![alt text](image-12.png)
