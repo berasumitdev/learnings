@@ -1,3 +1,4 @@
+
 # dependencies
 node_modules/
 
@@ -12,3 +13,6 @@ dist/
 
 # environment files
 .env
+
+# vscode
+.vscode/
