@@ -35,3 +35,6 @@
 
 # Module 14: Apache Kafka in Spring Boot
 ![alt text](image-12.png)
+
+# Module 15: Docker with Spring Boot
+![alt text](image-13.png)
