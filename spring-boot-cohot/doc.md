@@ -38,3 +38,6 @@
 
 # Module 15: Docker with Spring Boot
 ![alt text](image-13.png)
+
+# Module 16: Kubernetes Components
+![alt text](image-14.png)
