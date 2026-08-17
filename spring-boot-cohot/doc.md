@@ -22,6 +22,9 @@
 # Module 8: Spring Boot Deployment with CI/CD
 ![alt text](image-7.png)
 
+# Module 9: Spring AI, RAG and Tool Calling
+![alt text](image-16.png)
+
 # Module 10: Aspect Oriented Programming
 ![alt text](image-8.png)
 
@@ -43,3 +46,4 @@
 ![alt text](image-14.png)
 
 # Module 18: Java Multithreading and Async Task Scheduling in Spring Boot
+![alt text](image-15.png)
