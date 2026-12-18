@@ -396,8 +396,10 @@ export async function registerPhone(userId: number, language: string, newToken?:
   const same = last?.token === token && last.userId === userId && last.language === language;
   if (same && Date.now() - last.at < WEEK) return;
 
-  await api.put('/me/device', { installId: await installId(), token, platform: Platform.OS, language });
-  await AsyncStorage.setItem('pushSent', JSON.stringify({ token, userId, language, at: Date.now() }));
+  const phone = { installId: await installId(), token, platform: Platform.OS, language };
+  await api.put('/me/device', phone);
+  const sent = { token, userId, language, at: Date.now() };
+  await AsyncStorage.setItem('pushSent', JSON.stringify(sent));
 }
 
 /** At sign-out, while the user's session still works. */
@@ -525,11 +527,12 @@ import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 
+type PushTrigger = { remoteMessage?: { data?: Record<string, string> } } | null;
+
 /** The data of a tapped notification. On Android it can be in either of two places. */
 function dataOf(response: Notifications.NotificationResponse): Record<string, unknown> {
   const { content, trigger } = response.notification.request;
-  const remote = (trigger as { remoteMessage?: { data?: Record<string, string> } } | null)?.remoteMessage;
-  return { ...remote?.data, ...content.data };
+  return { ...(trigger as PushTrigger)?.remoteMessage?.data, ...content.data };
 }
 
 /** Use once in the root layout. `ready` = signed in, and the first screen is showing. */
@@ -589,12 +592,17 @@ export async function syncReminders(reminders: Reminder[], hour = 7) {
   }
 
   for (const [identifier, r] of wanted) {
-    const date = new Date(`${r.day}T${String(hour).padStart(2, '0')}:00:00`); // the phone's time zone
+    const time = `${String(hour).padStart(2, '0')}:00:00`;
+    const date = new Date(`${r.day}T${time}`); // in the phone's time zone
     if (date.getTime() <= Date.now()) continue;
     await Notifications.scheduleNotificationAsync({
       identifier,
       content: { title: r.title, body: r.body, data: { screen: 'today' } },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date, channelId: 'reminders' },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DATE,
+        date,
+        channelId: 'reminders',
+      },
     });
   }
 }
@@ -757,11 +765,14 @@ export function createFcm(account, { base = 'https://fcm.googleapis.com' } = {})
 
     // 1. Sign a short statement with the private key.
     const now = Math.floor(Date.now() / 1000);
+    const who = { iss: account.client_email, scope: SCOPE, aud: account.token_uri };
     const statement = [
       encode({ alg: 'RS256', typ: 'JWT' }),
-      encode({ iss: account.client_email, scope: SCOPE, aud: account.token_uri, iat: now, exp: now + 3600 }),
+      encode({ ...who, iat: now, exp: now + 3600 }),
     ].join('.');
-    const signature = createSign('RSA-SHA256').update(statement).sign(account.private_key, 'base64url');
+    const signature = createSign('RSA-SHA256')
+      .update(statement)
+      .sign(account.private_key, 'base64url');
 
     // 2. Swap it for an access token.
     const res = await fetch(account.token_uri, {
@@ -788,10 +799,15 @@ export function createFcm(account, { base = 'https://fcm.googleapis.com' } = {})
       signal: AbortSignal.timeout(10_000),
     });
 
-  /** { ok } sent, { gone } forget this phone, { retryAfterMs } try later. Throws when our message is wrong. */
+  /**
+   * Returns { ok } when sent, { gone } to forget this phone, { retryAfterMs } to try later.
+   * Throws when our message is wrong.
+   */
   return async function send(message) {
     let res = await post(message, await accessToken());
-    if (res.status === 401) res = await post(message, await accessToken(true)); // sign in again, once
+    if (res.status === 401) {
+      res = await post(message, await accessToken(true)); // sign in again, once
+    }
     if (res.ok) return { ok: true };
 
     const { error } = await res.json().catch(() => ({}));
@@ -877,7 +893,7 @@ const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key
 
 /** `devices` has forUser(userId) and forget(token). */
 export function createNotifier({ send, devices, log = console }) {
-  /** One message to every phone of the user. Never throws. Returns how many got it, and when to retry. */
+  /** One message to every phone of the user. Returns how many got it, and when to retry. */
   return async function notify(userId, kind, values, { screen, channel = 'updates', tag }) {
     let sent = 0;
     let retryAfterMs = 0;
@@ -887,7 +903,8 @@ export function createNotifier({ send, devices, log = console }) {
         const result = await send({
           token: phone.push_token,
           notification: { title, body: fill(body, values) },
-          data: { screen, id: String(values.id), tag }, // Expo reads the tag from here while the app is open
+          // Expo reads the tag from here while the app is open.
+          data: { screen, id: String(values.id), tag },
           android: { priority: 'HIGH', notification: { channel_id: channel, tag } },
           apns: { headers: { 'apns-collapse-id': tag }, payload: { aps: { sound: 'default' } } },
         });
@@ -1026,8 +1043,8 @@ export async function sendToMany(tokens, message) {
   const gone = [];
   for (let i = 0; i < tokens.length; i += 500) {
     const batch = tokens.slice(i, i + 500);
-    const { responses } = await getMessaging().sendEachForMulticast({ ...message, tokens: batch });
-    responses.forEach((r, n) => {
+    const result = await getMessaging().sendEachForMulticast({ ...message, tokens: batch });
+    result.responses.forEach((r, n) => {
       if (r.error?.code === 'messaging/registration-token-not-registered') gone.push(batch[n]);
     });
   }
