@@ -4,8 +4,6 @@ My study notes as a software engineer: backend, cloud, mobile and frontend. I wr
 
 [Portfolio](https://sumitbera.netlify.app) · [Redis design patterns](https://github.com/berasumitdev/redis-design-patterns) · [LeetCode](https://leetcode.com/u/berasumitdev/)
 
-<!-- Keep this page up to date: when a note is added, renamed or removed, change the tables and "What's new" in the same commit. -->
-
 ## Where to start
 
 | You want to | Go to |
