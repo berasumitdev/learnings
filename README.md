@@ -1,6 +1,6 @@
 # Learnings
 
-My study notes as a software engineer: backend, cloud, mobile and frontend. I write them in simple English so I can revise fast, and anyone can read them.
+My study notes as a software engineer: backend, databases, cloud, mobile and frontend. I write them in simple English so I can revise fast, and anyone can read them.
 
 [Portfolio](https://sumitbera.netlify.app) · [Redis design patterns](https://github.com/berasumitdev/redis-design-patterns) · [LeetCode](https://leetcode.com/u/berasumitdev/)
 
@@ -9,9 +9,10 @@ My study notes as a software engineer: backend, cloud, mobile and frontend. I wr
 | You want to | Go to |
 |---|---|
 | Learn backend development with Java | [Spring Boot](spring-boot-cohot/README.md), with a 12-week plan |
+| Decide something about a database: which one, how to scale it, how to back it up | [Databases](DATABASES.md#i-have-to-decide-something-now), it starts with a table of decisions |
 | Pass an AWS exam | [Cloud Practitioner](AWS%20Certified%20Cloud%20Practitioner%20Certification%20Course%202026%20%28CLF-C02%29/study-guide.md) first, then [Solutions Architect](AWS%20Certified%20Solutions%20Architect%20Associate%20%28SAA-C03%29/study-guide.md) or [Developer](AWS%20Certified%20Developer%20Associate%20%28DVA-C03%29/study-guide.md) |
 | Send notifications from a mobile app | [App notifications with Firebase](APP_NOTIFICATIONS.md) |
-| Revise before an interview | [Spring Boot](spring-boot-cohot/notes/revision-sheet.md) · [JavaScript](JAVASCRIPT.md#27-quick-revision-cheat-sheet) · [React Native](REACT_NATIVE.md#11-rapid-fire-qa-model-answers) · [Zustand](zustand-deep-dive.md#19-interview-questions) · [Docker](DOCKER.md#13-interview-style-qa-cheat-sheet) |
+| Revise before an interview | [Spring Boot](spring-boot-cohot/notes/revision-sheet.md) · [Databases](DATABASES.md#part-11-revision-sheet) · [JavaScript](JAVASCRIPT.md#27-quick-revision-cheat-sheet) · [React Native](REACT_NATIVE.md#11-rapid-fire-qa-model-answers) · [Zustand](zustand-deep-dive.md#19-interview-questions) · [Docker](DOCKER.md#13-interview-style-qa-cheat-sheet) |
 
 ## Complete notes
 
@@ -20,6 +21,7 @@ Each topic starts with the problem it solves, then shows how it works and what u
 | Topic | What's inside | Reading time |
 |---|---|---|
 | [Spring Boot](spring-boot-cohot/README.md) | 20 modules from the first bean to Kubernetes, two projects and a revision sheet | 8 h |
+| [Databases](DATABASES.md) | SQL, table design, indexes, transactions, JDBC and ORMs, choosing between MySQL, PostgreSQL, MongoDB, SQLite and DynamoDB, scaling, backups, AWS, and 11 real problems worked through | 3 h + labs |
 | [App notifications with Firebase](APP_NOTIFICATIONS.md) | Permission, channels, tokens, a reliable sender, and a system design for 10 million users | 1 h |
 | [Redis and its design patterns](https://github.com/berasumitdev/redis-design-patterns) | Data types, how Redis works inside, and eight design patterns. It has its own repository | 1 h + patterns |
 | [AWS Cloud Practitioner (CLF-C02)](AWS%20Certified%20Cloud%20Practitioner%20Certification%20Course%202026%20%28CLF-C02%29/study-guide.md) | Cloud basics, security, core services and billing. [Practice exam](AWS%20Certified%20Cloud%20Practitioner%20Certification%20Course%202026%20%28CLF-C02%29/practice-exam.md) with 65 questions | 3 h |
@@ -51,6 +53,7 @@ The `m1_…` to `m18_…` folders next to the Spring Boot notes hold my rough fi
 
 | When | What |
 |---|---|
+| December 2026 | Databases: from the first query to scaling, with labs and real problems |
 | December 2026 | Spring Boot: complete notes, two projects and a revision sheet |
 | December 2026 | App notifications with Firebase |
 | December 2026 | AWS: three study guides, each with a practice exam |

@@ -5,7 +5,7 @@ My public study notes. Claude Code reads this file at the start of every session
 ## Every time something changes
 
 1. **Update `README.md` in the same commit.** A note that is added, renamed or removed changes its table. A new note, or one that got much longer, also gets a line in "What's new" and the right reading time (about 190 words a minute).
-2. **Keep the two copies the same.** The AWS folders, `APP_NOTIFICATIONS.md`, `spring-boot-cohot/README.md` and `spring-boot-cohot/notes/` are also in my private notes repository (`../career-notes`). Edit them there, then copy them here unchanged.
+2. **Keep the two copies the same.** The AWS folders, `APP_NOTIFICATIONS.md`, `DATABASES.md`, `spring-boot-cohot/README.md` and `spring-boot-cohot/notes/` are also in my private notes repository (`../career-notes`). Edit them there, then copy them here unchanged.
 3. **Check the links** on every page you touched, also the jumps inside a page (`#…`).
 4. **Think of my portfolio.** Its Learning page has one line for each note (`src/data/learning.ts`). Tell me when that line needs a change.
 
