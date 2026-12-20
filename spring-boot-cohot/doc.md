@@ -1,7 +1,6 @@
 # Spring Boot 0 to 100 Cohort Curriculum
 
 ## Module 1: Introduction to Spring & Spring Boot
-![alt text](image.png)
 
 - **1.1** Introduction To Spring Framework
 - **1.2** Setting Up A Spring Boot Project
@@ -15,7 +14,6 @@
 ---
 
 ## Module 2: Spring Boot MVC and RESTful APIs
-![alt text](image-1.png)
 
 - **2.1** Introduction to Spring Boot, MVC Architecture, Tomcat and Dispatcher Servlet
 - **2.2** The Presentation Layer, DTO and Controllers

@@ -1,7 +1,5 @@
 jackson libary java iobaject to json api rresponse
 
-![alt text](image.png)
-
 model mapper package -> entity and dto mapper
 
 what is reflection utils
